@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">Your Name — Bioinformatician</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Fraunces:ital,wght@0,300;0,600;1,300;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ CONFIG (edit these!) ============ */
+:root {
+  --name: "Your Name";
+  --bg: #0a0e0c;
+  --surface: #111a14;
+  --surface2: #172018;
+  --border: rgba(74,255,128,0.12);
+  --accent: #4aff80;
+  --accent2: #00e5ff;
+  --accent3: #ff6b6b;
+  --text: #e8f5ec;
+  --muted: #7a9882;
+  --dim: #3d5244;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Fraunces', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --glow: 0 0 30px rgba(74,255,128,0.15);
+}
+
+/* ============ RESET ============ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none;
+}
+::selection { background: var(--accent); color: #000; }
+
+/* ============ CUSTOM CURSOR ============ */
+#cursor {
+  position: fixed; top: 0; left: 0;
+  width: 16px; height: 16px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: transform 0.15s ease, width 0.2s, height 0.2s;
+  transform: translate(-50%,-50%);
+}
+#cursor.hovering { width: 40px; height: 40px; }
+
+/* ============ DNA CANVAS BACKGROUND ============ */
+#dna-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.18;
+}
+
+/* ============ SCROLLING GENE TICKER ============ */
+.gene-ticker {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 28px;
+  background: rgba(10,14,12,0.9);
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+}
+.ticker-inner {
+  display: flex;
+  white-space: nowrap;
+  animation: ticker-scroll 40s linear infinite;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  opacity: 0.7;
+  gap: 0;
+}
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ============ NAV ============ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 48px;
+  background: rgba(10,14,12,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+.nav-logo span { color: var(--muted); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover::after { width: 100%; }
+.nav-config-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.05em;
+}
+.nav-config-btn:hover { background: rgba(74,255,128,0.08); border-color: var(--accent); }
+
+/* ============ MAIN LAYOUT ============ */
+main { position: relative; z-index: 10; }
+section { min-height: 100vh; padding: 120px 0 80px; }
+
+/* ============ HERO ============ */
+#hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 0 48px;
+  position: relative;
+}
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.3s forwards;
+}
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 8vw, 110px);
+  font-weight: 600;
+  line-height: 1.0;
+  color: var(--text);
+  opacity: 0;
+  animation: fadeUp 0.8s 0.5s forwards;
+  margin-bottom: 8px;
+}
+.hero-name em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--accent);
+}
+.hero-role {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.7s forwards;
+}
+.hero-sarcasm {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--dim);
+  max-width: 520px;
+  line-height: 1.8;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.9s forwards;
+  border: 1px solid var(--border);
+  padding: 16px 24px;
+  border-radius: 6px;
+  background: rgba(23,32,20,0.5);
+  margin-bottom: 40px;
+  text-align: left;
+}
+.hero-sarcasm .comment { color: #3d5244; }
+.hero-sarcasm .keyword { color: var(--accent2); }
+.hero-sarcasm .string { color: var(--accent3); }
+.hero-sarcasm .value { color: var(--accent); }
+
+.hero-cta {
+  display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.1s forwards;
+}
+.btn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 12px 28px;
+  border-radius: 4px;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  transition: all 0.25s;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  font-size: 12px;
+}
+.btn-primary { background: var(--accent); color: #000; font-weight: 500; }
+.btn-primary:hover { background: #fff; transform: translateY(-2px); }
+.btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+/* ============ SECTION HEADERS ============ */
+.section-wrap { max-width: 900px; margin: 0 auto; padding: 0 48px; }
+.section-header { margin-bottom: 60px; }
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text);
+}
+.section-title em { font-style: italic; font-weight: 300; color: var(--accent); }
+
+/* ============ ABOUT ============ */
+#about { padding: 100px 0; min-height: auto; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.about-text { font-size: 15px; color: var(--muted); line-height: 1.9; }
+.about-text p { margin-bottom: 16px; }
+.about-text strong { color: var(--text); font-weight: 500; }
+.about-sarcasm {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.about-sarcasm .line { display: flex; gap: 12px; }
+.about-sarcasm .ln { color: var(--dim); min-width: 24px; text-align: right; user-select: none; }
+.about-sarcasm .c-comment { color: var(--dim); font-style: italic; }
+.about-sarcasm .c-key { color: var(--accent2); }
+.about-sarcasm .c-str { color: var(--accent3); }
+.about-sarcasm .c-num { color: #ffd700; }
+.about-sarcasm .c-fn { color: var(--accent); }
+
+/* ============ EDUCATION ============ */
+#education { padding: 100px 0; min-height: auto; background: none; }
+.edu-items { display: flex; flex-direction: column; gap: 0; }
+.edu-item {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 40px;
+  padding: 36px 0;
+  border-top: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.edu-item:last-child { border-bottom: 1px solid var(--border); }
+.edu-year {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--dim);
+  padding-top: 4px;
+  letter-spacing: 0.08em;
+}
+.edu-degree {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.edu-inst {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  margin-bottom: 10px;
+  letter-spacing: 0.05em;
+}
+.edu-desc { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+.edu-sarcasm {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--dim);
+  font-style: italic;
+  padding: 8px 14px;
+  background: var(--surface);
+  border-left: 2px solid var(--accent3);
+  border-radius: 0 4px 4px 0;
+  line-height: 1.6;
+}
+.edu-sarcasm::before { content: '// '; color: var(--accent3); }
+
+/* ============ SKILLS ============ */
+#skills { padding: 100px 0; min-height: auto; }
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.skill-cat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  transition: border-color 0.3s, transform 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.skill-cat::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.skill-cat:hover { border-color: var(--accent); transform: translateY(-3px); }
+.skill-cat:hover::before { transform: scaleX(1); }
+.skill-cat-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--bg);
+  transition: all 0.2s;
+  cursor: default;
+}
+.pill:hover { border-color: var(--accent); color: var(--accent); background: rgba(74,255,128,0.05); }
+.pill.hot { border-color: rgba(255,107,107,0.4); color: var(--accent3); }
+.pill.cool { border-color: rgba(0,229,255,0.3); color: var(--accent2); }
+
+/* ============ PROJECTS ============ */
+#projects { padding: 100px 0; min-height: auto; }
+.projects-list { display: flex; flex-direction: column; gap: 0; }
+.proj-item {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 28px;
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  border-radius: 4px;
+  padding-left: 8px; padding-right: 8px;
+}
+.proj-item:last-child { border-bottom: 1px solid var(--border); }
+.proj-item:hover { background: var(--surface); }
+.proj-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--dim);
+}
+.proj-info {}
+.proj-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+  transition: color 0.2s;
+}
+.proj-item:hover .proj-title { color: var(--accent); }
+.proj-desc { font-size: 13px; color: var(--muted); }
+.proj-tags { display: flex; gap: 8px; }
+.proj-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 3px;
+  background: var(--surface2);
+  color: var(--dim);
+  border: 1px solid var(--border);
+}
+.proj-arrow {
+  font-size: 18px;
+  color: var(--dim);
+  transition: color 0.2s, transform 0.2s;
+}
+.proj-item:hover .proj-arrow { color: var(--accent); transform: translateX(4px); }
+
+/* ============ CONTACT ============ */
+#contact { padding: 100px 0; min-height: auto; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.contact-links { display: flex; flex-direction: column; gap: 16px; }
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.25s;
+  background: var(--surface);
+}
+.contact-link:hover { border-color: var(--accent); transform: translateX(6px); }
+.contact-link-icon { font-size: 18px; width: 32px; text-align: center; }
+.contact-link-text { font-family: var(--font-mono); font-size: 12px; }
+.contact-link-label { color: var(--dim); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+.contact-link-val { color: var(--text); margin-top: 2px; }
+.contact-note {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--dim);
+  line-height: 1.8;
+  padding: 24px;
+  background: var(--surface);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.contact-note .hl { color: var(--accent); }
+
+/* ============ FOOTER ============ */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 48px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+footer .copy { font-family: var(--font-mono); font-size: 11px; color: var(--dim); }
+footer .heart { color: var(--accent3); }
+
+/* ============ CONFIG PANEL ============ */
+#config-panel {
+  position: fixed;
+  top: 0; right: -480px;
+  width: 460px;
+  height: 100vh;
+  background: #0d1610;
+  border-left: 1px solid var(--border);
+  z-index: 500;
+  transition: right 0.4s cubic-bezier(0.25,0.8,0.25,1);
+  overflow-y: auto;
+  padding: 0 0 80px;
+}
+#config-panel.open { right: 0; }
+.cfg-header {
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: #0d1610;
+  z-index: 2;
+}
+.cfg-title {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+.cfg-close {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 18px;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  font-family: var(--font-mono);
+  line-height: 1;
+}
+.cfg-close:hover { border-color: var(--accent3); color: var(--accent3); }
+.cfg-section {
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--border);
+}
+.cfg-section-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--dim);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.cfg-field { margin-bottom: 18px; }
+.cfg-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+.cfg-input, .cfg-textarea, .cfg-select {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.cfg-input:focus, .cfg-textarea:focus, .cfg-select:focus { border-color: var(--accent); }
+.cfg-textarea { min-height: 80px; resize: vertical; }
+.cfg-select option { background: #0a0e0c; }
+.cfg-color-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cfg-color-field { display: flex; align-items: center; gap: 10px; }
+.cfg-color-field input[type=color] {
+  width: 36px; height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+  padding: 2px;
+}
+.cfg-color-label { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.cfg-apply {
+  width: calc(100% - 56px);
+  margin: 20px 28px 0;
+  padding: 12px;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  transition: background 0.2s;
+}
+.cfg-apply:hover { background: #fff; }
+.cfg-export {
+  width: calc(100% - 56px);
+  margin: 10px 28px 0;
+  padding: 12px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  transition: all 0.2s;
+}
+.cfg-export:hover { border-color: var(--accent); color: var(--accent); }
+.cfg-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 499;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.cfg-overlay.visible { opacity: 1; pointer-events: all; }
+
+/* ============ SARCASM TOAST ============ */
+#toast {
+  position: fixed;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 24px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  z-index: 1000;
+  opacity: 0;
+  transition: all 0.3s;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ============ SCROLLBAR ============ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--dim); border-radius: 2px; }
+
+/* ============ ANIMATIONS ============ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .section-wrap { padding: 0 24px; }
+  .about-grid, .contact-grid, .skills-grid { grid-template-columns: 1fr; }
+  .edu-item { grid-template-columns: 1fr; gap: 12px; }
+  #config-panel { width: 100%; right: -100%; }
+  footer { flex-direction: column; gap: 16px; text-align: center; padding: 24px 24px 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+
+<!-- DNA Canvas -->
+<canvas id="dna-canvas"></canvas>
+
+<!-- Config overlay -->
+<div class="cfg-overlay" id="cfg-overlay" onclick="closeConfig()"></div>
+
+<!-- Config Panel -->
+<div id="config-panel">
+  <div class="cfg-header">
+    <span class="cfg-title">// config.yaml</span>
+    <button class="cfg-close" onclick="closeConfig()">×</button>
+  </div>
+
+  <div class="cfg-section">
+    <div class="cfg-section-title">Identity</div>
+    <div class="cfg-field">
+      <label class="cfg-label">full_name</label>
+      <input class="cfg-input" id="cfg-name" placeholder="Your Full Name" value="Your Name">
+    </div>
+    <div class="cfg-field">
+      <label class="cfg-label">tagline</label>
+      <input class="cfg-input" id="cfg-tagline" placeholder="B.Tech Bioengineer · MSc Bioinformatician" value="B.Tech Bioengineer · MSc Bioinformatician">
+    </div>
+    <div class="cfg-field">
+      <label class="cfg-label">hero_sarcasm_comment (the code block joke)</label>
+      <textarea class="cfg-textarea" id="cfg-sarcasm">Spent 4 years learning how cells work,
+then 2 more years teaching computers
+to do it better. Career plan: TBD.</textarea>
+    </div>
+    <div class="cfg-field">
+      <label class="cfg-label">location</label>
+      <input class="cfg-input" id="cfg-location" placeholder="Ahmedabad, India" value="Ahmedabad, India">
+    </div>
+    <div class="cfg-field">
+      <label class="cfg-label">available_for</label>
+      <input class="cfg-input" id="cfg-avail" placeholder="R&D Roles · Gulf & Europe" value="R&D Roles · Gulf & Europe">
+    </div>
+  </div>
+
+  <div class="cfg-section">
+    <div class="cfg-section-title">About paragraph</div>
+    <div class="cfg-field">
+      <textarea class="cfg-textarea" id="cfg-about" style="min-height:120px">I am a Bioengineer and Bioinformatician with a dual background spanning wet lab biology and computational genomics. I build NGS pipelines, analyse omics data, and bridge the gap between biological questions and computational answers. Currently targeting R&D and bioinformatics roles in the Gulf and Europe.</textarea>
+    </div>
+  </div>
+
+  <div class="cfg-section">
+    <div class="cfg-section-title">Education (JSON-like)</div>
+    <div class="cfg-field">
+      <label class="cfg-label">degree_1_title</label>
+      <input class="cfg-input" id="cfg-deg1" value="M.Tech / M.Sc Bioinformatics">
+    </div>
+    <div class="cfg-field">
+      <label class="cfg-label">degree_1_institution</label>
+      <input class="cfg-input" id="cfg-inst1" value="Your University Name">
+    </div>
+    <div class="cfg-field">
+      <label class="cfg-label">degree_1_years</label>
+      <input class="cfg-input" id="cfg-yr1" value="2022 — 2024">
+    </div>
+    <div class="cfg-field">
+      <label class="cfg-label">degree_1_sarcasm</label>
+      <input class="cfg-input" id="cfg-sar1" value="Paid to learn what Google Scholar already knew">
+    </div>
+    <div class="cfg-field">
+      <label class="cfg-label">degree_2_title</label>
+      <input class="cfg-input" id="cfg-deg2" value="B.Tech Bioengineering">
+    </div>
+    <div class="cfg-field">
+      <label class="cfg-label">degree_2_institution</label>
+      <input class="cfg-input" id="cfg-inst2" value="Your University Name">
+    </div>
+    <div class="cfg-field">
+      <label class="cfg-label">degree_2_years</label>
+      <input class="cfg-input" id="cfg-yr2" value="2018 — 2022">
+    </div>
+    <div class="cfg-field">
+      <label class="cfg-label">degree_2_sarcasm</label>
+      <input class="cfg-input" id="cfg-sar2" value="Learned biology AND engineering. Used neither in the lab.">
+    </div>
+  </div>
+
+  <div class="cfg-section">
+    <div class="cfg-section-title">Contact & Social</div>
+    <div class="cfg-field">
+      <label class="cfg-label">email</label>
+      <input class="cfg-input" id="cfg-email" value="you@email.com">
+    </div>
+    <div class="cfg-field">
+      <label class="cfg-label">github_url</label>
+      <input class="cfg-input" id="cfg-github" value="https://github.com/yourusername">
+    </div>
+    <div class="cfg-field">
+      <label class="cfg-label">linkedin_url</label>
+      <input class="cfg-input" id="cfg-linkedin" value="https://linkedin.com/in/yourprofile">
+    </div>
+    <div class="cfg-field">
+      <label class="cfg-label">google_scholar_url</label>
+      <input class="cfg-input" id="cfg-scholar" value="#">
+    </div>
+  </div>
+
+  <div class="cfg-section">
+    <div class="cfg-section-title">Theme Colors</div>
+    <div class="cfg-color-row">
+      <div class="cfg-color-field">
+        <input type="color" id="cfg-color-bg" value="#0a0e0c">
+        <span class="cfg-color-label">background</span>
+      </div>
+      <div class="cfg-color-field">
+        <input type="color" id="cfg-color-accent" value="#4aff80">
+        <span class="cfg-color-label">accent</span>
+      </div>
+      <div class="cfg-color-field">
+        <input type="color" id="cfg-color-accent2" value="#00e5ff">
+        <span class="cfg-color-label">accent 2</span>
+      </div>
+      <div class="cfg-color-field">
+        <input type="color" id="cfg-color-accent3" value="#ff6b6b">
+        <span class="cfg-color-label">accent 3</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="cfg-apply" onclick="applyConfig()">Apply changes</button>
+  <button class="cfg-export" onclick="exportHTML()">Export as HTML file</button>
+</div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo" id="nav-logo">~/<span id="nav-name">yourname</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#education">education</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+  <button class="nav-config-btn" onclick="openConfig()">[ config ]</button>
+</nav>
+
+<!-- Gene Ticker -->
+<div class="gene-ticker">
+  <div class="ticker-inner" id="ticker-inner"></div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">// initialising portfolio.exe</div>
+  <h1 class="hero-name"><em id="hero-first">Your</em> <span id="hero-last">Name</span></h1>
+  <div class="hero-role" id="hero-role">B.Tech Bioengineer · MSc Bioinformatician</div>
+  <div class="hero-sarcasm">
+<span class="comment">/**
+ * Career trajectory:</span><br>
+<span class="comment"> * <span class="keyword">phase_1</span>: learned biology (<span class="string">"wet lab trauma"</span>)</span><br>
+<span class="comment"> * <span class="keyword">phase_2</span>: learned engineering (<span class="string">"more debt"</span>)</span><br>
+<span class="comment"> * <span class="keyword">phase_3</span>: learned bioinformatics (<span class="string">"finally, AC"</span>)</span><br>
+<span class="comment"> */</span><br>
+<span class="keyword">const</span> candidate = {<br>
+&nbsp;&nbsp;<span class="value">pipelines_built</span>: <span style="color:#ffd700">8</span>,<br>
+&nbsp;&nbsp;<span class="value">coffee_consumed</span>: <span style="color:#ffd700">Infinity</span>,<br>
+&nbsp;&nbsp;<span class="value">p_value</span>: <span style="color:#ffd700">0.049</span>, <span class="comment">// barely significant</span><br>
+&nbsp;&nbsp;<span class="value">target</span>: <span style="color:var(--accent3)">"Gulf | Europe R&D"</span><br>
+};
+  </div>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">view projects →</a>
+    <a href="#contact" class="btn btn-ghost">get in touch</a>
+    <a id="cv-link" href="#" class="btn btn-ghost">download CV</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="about-grid fade-in">
+      <div>
+        <div class="section-header">
+          <div class="section-label">01 — about</div>
+          <h2 class="section-title">The <em>human</em> behind the pipeline</h2>
+        </div>
+        <div class="about-text" id="about-text">
+          <p>I am a <strong>Bioengineer and Bioinformatician</strong> with a dual background spanning wet lab biology and computational genomics. I build NGS pipelines, analyse omics data, and bridge the gap between biological questions and computational answers.</p>
+          <p>Currently targeting <strong>R&D and Bioinformatics roles</strong> in the Gulf and Europe, with a focus on clinical genomics, medical devices, and multi-omics data integration.</p>
+        </div>
+      </div>
+      <div class="about-sarcasm">
+        <div class="line"><span class="ln">1</span><span class="c-comment"># honest self-assessment</span></div>
+        <div class="line"><span class="ln">2</span><span></span></div>
+        <div class="line"><span class="ln">3</span><span><span class="c-key">skills</span> = {</span></div>
+        <div class="line"><span class="ln">4</span><span>&nbsp;&nbsp;<span class="c-str">"NGS pipelines"</span>: <span class="c-fn">actually_good</span>,</span></div>
+        <div class="line"><span class="ln">5</span><span>&nbsp;&nbsp;<span class="c-str">"wet lab"</span>: <span class="c-fn">survived_it</span>,</span></div>
+        <div class="line"><span class="ln">6</span><span>&nbsp;&nbsp;<span class="c-str">"Python"</span>: <span class="c-fn">fluent</span>,</span></div>
+        <div class="line"><span class="ln">7</span><span>&nbsp;&nbsp;<span class="c-str">"R"</span>: <span class="c-fn">reluctantly_fluent</span>,</span></div>
+        <div class="line"><span class="ln">8</span><span>&nbsp;&nbsp;<span class="c-str">"explaining_GATK"</span>: <span class="c-fn">yes_even_BQSR</span>,</span></div>
+        <div class="line"><span class="ln">9</span><span>&nbsp;&nbsp;<span class="c-str">"imposter_syndrome"</span>: <span class="c-num">0.3</span></span></div>
+        <div class="line"><span class="ln">10</span><span>}</span></div>
+        <div class="line"><span class="ln">11</span><span></span></div>
+        <div class="line"><span class="ln">12</span><span><span class="c-comment"># location: <span id="cfg-loc-display">Ahmedabad → World</span></span></span></div>
+        <div class="line"><span class="ln">13</span><span><span class="c-comment"># seeking: <span id="cfg-avail-display">R&D · Gulf · Europe</span></span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-wrap">
+    <div class="section-header fade-in">
+      <div class="section-label">02 — education</div>
+      <h2 class="section-title">Years spent <em>learning</em></h2>
+    </div>
+    <div class="edu-items">
+      <div class="edu-item fade-in">
+        <div class="edu-year" id="edu-yr1">2022 — 2024</div>
+        <div>
+          <div class="edu-degree" id="edu-deg1">M.Tech / M.Sc Bioinformatics</div>
+          <div class="edu-inst" id="edu-inst1">Your University</div>
+          <div class="edu-desc">Advanced computational genomics, NGS pipeline development, machine learning for biological data, multi-omics integration, and structural bioinformatics.</div>
+          <div class="edu-sarcasm" id="edu-sar1">Paid to learn what Google Scholar already knew</div>
+        </div>
+      </div>
+      <div class="edu-item fade-in">
+        <div class="edu-year" id="edu-yr2">2018 — 2022</div>
+        <div>
+          <div class="edu-degree" id="edu-deg2">B.Tech Bioengineering</div>
+          <div class="edu-inst" id="edu-inst2">Your University</div>
+          <div class="edu-desc">Biomedical engineering fundamentals, signal processing, biosensor design, molecular biology, cell culture, and instrumentation systems.</div>
+          <div class="edu-sarcasm" id="edu-sar2">Learned biology AND engineering. Used neither in the lab.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-wrap">
+    <div class="section-header fade-in">
+      <div class="section-label">03 — skills</div>
+      <h2 class="section-title">Tools that <em>actually</em> work</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cat fade-in">
+        <div class="skill-cat-title">NGS & Genomics</div>
+        <div class="skill-pills">
+          <span class="pill hot">GATK</span><span class="pill hot">Snakemake</span><span class="pill hot">Nextflow</span><span class="pill">BWA-MEM2</span><span class="pill">STAR</span><span class="pill">HISAT2</span><span class="pill">SAMtools</span><span class="pill">ANNOVAR</span><span class="pill">VEP</span>
+        </div>
+      </div>
+      <div class="skill-cat fade-in">
+        <div class="skill-cat-title">ML & Data Science</div>
+        <div class="skill-pills">
+          <span class="pill hot">Python</span><span class="pill hot">scikit-learn</span><span class="pill cool">PyTorch</span><span class="pill cool">TensorFlow</span><span class="pill">SHAP</span><span class="pill">pandas</span><span class="pill">NumPy</span><span class="pill">Scanpy</span>
+        </div>
+      </div>
+      <div class="skill-cat fade-in">
+        <div class="skill-cat-title">Bioengineering</div>
+        <div class="skill-pills">
+          <span class="pill cool">Signal Processing</span><span class="pill cool">ECG Analysis</span><span class="pill">WFDB</span><span class="pill">Arduino</span><span class="pill">Biosensors</span><span class="pill">FHIR/HL7</span><span class="pill">FFT</span>
+        </div>
+      </div>
+      <div class="skill-cat fade-in">
+        <div class="skill-cat-title">Statistics & R</div>
+        <div class="skill-pills">
+          <span class="pill hot">R</span><span class="pill hot">DESeq2</span><span class="pill">edgeR</span><span class="pill">Shiny</span><span class="pill">ggplot2</span><span class="pill">clusterProfiler</span><span class="pill">Bioconductor</span>
+        </div>
+      </div>
+      <div class="skill-cat fade-in">
+        <div class="skill-cat-title">DevOps & Infra</div>
+        <div class="skill-pills">
+          <span class="pill hot">Docker</span><span class="pill">Singularity</span><span class="pill cool">GitHub Actions</span><span class="pill">Linux/Bash</span><span class="pill">HPC/SLURM</span><span class="pill">AWS/GCP</span>
+        </div>
+      </div>
+      <div class="skill-cat fade-in">
+        <div class="skill-cat-title">Databases & Tools</div>
+        <div class="skill-pills">
+          <span class="pill">ClinVar</span><span class="pill">TCGA API</span><span class="pill">PharmGKB</span><span class="pill">PhysioNet</span><span class="pill">1000 Genomes</span><span class="pill">UCSC</span><span class="pill">Ensembl</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-header fade-in">
+      <div class="section-label">04 — projects</div>
+      <h2 class="section-title">Things that <em>run</em> in prod</h2>
+    </div>
+    <div class="projects-list">
+      <div class="proj-item fade-in" onclick="showToast('Opening GitHub... assuming you pushed your commits.')">
+        <div class="proj-num">01</div>
+        <div class="proj-info">
+          <div class="proj-title">WGS Variant Calling Pipeline</div>
+          <div class="proj-desc">End-to-end Snakemake pipeline · GATK best practices · GIAB benchmarked · Dockerised</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="proj-tags">
+            <span class="proj-tag">NGS</span><span class="proj-tag">Snakemake</span><span class="proj-tag">GATK</span>
+          </div>
+          <div class="proj-arrow">→</div>
+        </div>
+      </div>
+      <div class="proj-item fade-in" onclick="showToast('DESeq2: significant. Your career: pending.')">
+        <div class="proj-num">02</div>
+        <div class="proj-info">
+          <div class="proj-title">RNA-Seq DE Analysis Dashboard</div>
+          <div class="proj-desc">STAR + DESeq2 + interactive Streamlit dashboard · pathway enrichment · downloadable reports</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="proj-tags">
+            <span class="proj-tag">R</span><span class="proj-tag">DESeq2</span><span class="proj-tag">Shiny</span>
+          </div>
+          <div class="proj-arrow">→</div>
+        </div>
+      </div>
+      <div class="proj-item fade-in" onclick="showToast('Multi-omics: because one omic was never enough.')">
+        <div class="proj-num">03</div>
+        <div class="proj-info">
+          <div class="proj-title">Multi-Omics Cancer Subtype Classifier</div>
+          <div class="proj-desc">TCGA genomics + transcriptomics · XGBoost + SHAP explainability · published subtype validation</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="proj-tags">
+            <span class="proj-tag">ML</span><span class="proj-tag">TCGA</span><span class="proj-tag">Python</span>
+          </div>
+          <div class="proj-arrow">→</div>
+        </div>
+      </div>
+      <div class="proj-item fade-in" onclick="showToast('ECG: detecting problems your career counsellor missed.')">
+        <div class="proj-num">04</div>
+        <div class="proj-info">
+          <div class="proj-title">ECG Arrhythmia Detection System</div>
+          <div class="proj-desc">1D-CNN on PhysioNet MIT-BIH · real-time simulation · grad-CAM waveform interpretability</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="proj-tags">
+            <span class="proj-tag">PyTorch</span><span class="proj-tag">Signal</span><span class="proj-tag">Medical</span>
+          </div>
+          <div class="proj-arrow">→</div>
+        </div>
+      </div>
+      <div class="proj-item fade-in" onclick="showToast('scRNA-seq: single cell, single prayer.')">
+        <div class="proj-num">05</div>
+        <div class="proj-info">
+          <div class="proj-title">Single-Cell RNA-Seq Analysis Toolkit</div>
+          <div class="proj-desc">Scanpy · UMAP clustering · trajectory inference · reproducible Jupyter notebooks</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="proj-tags">
+            <span class="proj-tag">Scanpy</span><span class="proj-tag">scRNA</span><span class="proj-tag">Python</span>
+          </div>
+          <div class="proj-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="section-header fade-in">
+      <div class="section-label">05 — contact</div>
+      <h2 class="section-title">Let's <em>talk</em></h2>
+    </div>
+    <div class="contact-grid fade-in">
+      <div class="contact-links">
+        <a class="contact-link" id="link-email" href="mailto:you@email.com">
+          <span class="contact-link-icon">✉</span>
+          <div class="contact-link-text">
+            <div class="contact-link-label">email</div>
+            <div class="contact-link-val" id="display-email">you@email.com</div>
+          </div>
+        </a>
+        <a class="contact-link" id="link-github" href="https://github.com/yourusername" target="_blank">
+          <span class="contact-link-icon" style="font-family:monospace">GH</span>
+          <div class="contact-link-text">
+            <div class="contact-link-label">github</div>
+            <div class="contact-link-val" id="display-github">github.com/yourusername</div>
+          </div>
+        </a>
+        <a class="contact-link" id="link-linkedin" href="https://linkedin.com/in/yourprofile" target="_blank">
+          <span class="contact-link-icon" style="font-family:monospace">in</span>
+          <div class="contact-link-text">
+            <div class="contact-link-label">linkedin</div>
+            <div class="contact-link-val" id="display-linkedin">linkedin.com/in/yourprofile</div>
+          </div>
+        </a>
+        <a class="contact-link" id="link-scholar" href="#" target="_blank">
+          <span class="contact-link-icon" style="font-family:monospace">GS</span>
+          <div class="contact-link-text">
+            <div class="contact-link-label">google scholar</div>
+            <div class="contact-link-val">Publications & Citations</div>
+          </div>
+        </a>
+      </div>
+      <div class="contact-note">
+        <div style="margin-bottom:12px;color:var(--accent);font-size:11px;letter-spacing:0.1em">// open_to_opportunities</div>
+        <div>Currently looking for <span class="hl">R&D Engineer</span> and <span class="hl">Bioinformatician</span> roles in the <span class="hl">Gulf</span> (KSA, UAE, Qatar) and <span class="hl">Europe</span>.</div>
+        <div style="margin-top:12px;color:var(--dim)">Response time: faster than a FastQC run on chr20.</div>
+        <div style="margin-top:8px;color:var(--dim)">// timezone: IST · relocatable: yes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="copy">© 2025 <span id="footer-name">Your Name</span> · Built with <span class="heart">♥</span> and too much coffee</div>
+  <div class="copy" style="font-family:var(--font-mono);font-size:10px">// git commit -m "launched portfolio"</div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+// ============ CONFIG DATA ============
+const CONFIG = {
+  name: "Your Name",
+  tagline: "B.Tech Bioengineer · MSc Bioinformatician",
+  sarcasm: "Spent 4 years learning how cells work,\nthen 2 more years teaching computers\nto do it better. Career plan: TBD.",
+  location: "Ahmedabad, India",
+  avail: "R&D Roles · Gulf & Europe",
+  about: "I am a Bioengineer and Bioinformatician with a dual background spanning wet lab biology and computational genomics. I build NGS pipelines, analyse omics data, and bridge the gap between biological questions and computational answers. Currently targeting R&D and Bioinformatics roles in the Gulf and Europe.",
+  deg1: "M.Tech / M.Sc Bioinformatics",
+  inst1: "Your University Name",
+  yr1: "2022 — 2024",
+  sar1: "Paid to learn what Google Scholar already knew",
+  deg2: "B.Tech Bioengineering",
+  inst2: "Your University Name",
+  yr2: "2018 — 2022",
+  sar2: "Learned biology AND engineering. Used neither in the lab.",
+  email: "you@email.com",
+  github: "https://github.com/yourusername",
+  linkedin: "https://linkedin.com/in/yourprofile",
+  scholar: "#"
+};
+
+// ============ CURSOR ============
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('a,button,.proj-item,.skill-cat').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+});
+
+// ============ DNA CANVAS ============
+const canvas = document.getElementById('dna-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+const BASES = ['A','T','G','C'];
+const BASE_COLORS = { A:'#4aff80', T:'#00e5ff', G:'#ff6b6b', C:'#ffd700' };
+let t = 0;
+const strands = [];
+for (let i = 0; i < 6; i++) {
+  strands.push({ x: (i + 0.5) * (window.innerWidth / 6), speed: 0.3 + Math.random() * 0.4, offset: Math.random() * Math.PI * 2 });
+}
+
+function drawDNA() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  strands.forEach(strand => {
+    const amp = 40;
+    const freq = 0.012;
+    const step = 18;
+    for (let y = -step; y < canvas.height + step; y += step) {
+      const phase = t * strand.speed + strand.offset;
+      const x1 = strand.x + Math.sin(y * freq + phase) * amp;
+      const x2 = strand.x + Math.sin(y * freq + phase + Math.PI) * amp;
+      if (y > 0) {
+        const py1 = y - step;
+        const px1 = strand.x + Math.sin(py1 * freq + phase) * amp;
+        const px2 = strand.x + Math.sin(py1 * freq + phase + Math.PI) * amp;
+        ctx.beginPath();
+        ctx.moveTo(px1, py1); ctx.lineTo(x1, y);
+        ctx.strokeStyle = 'rgba(74,255,128,0.4)'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(px2, py1); ctx.lineTo(x2, y);
+        ctx.strokeStyle = 'rgba(0,229,255,0.4)'; ctx.lineWidth = 1; ctx.stroke();
+      }
+      if (y % (step * 2) === 0) {
+        ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y);
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1; ctx.stroke();
+        const base = BASES[Math.floor((y + strand.x) / 10) % 4];
+        ctx.fillStyle = BASE_COLORS[base] + '60';
+        ctx.font = '9px JetBrains Mono, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(base, (x1 + x2) / 2, y + 3);
+      }
+    }
+  });
+  t += 0.4;
+  requestAnimationFrame(drawDNA);
+}
+drawDNA();
+
+// ============ GENE TICKER ============
+const tickerSeq = "ATGCGATCGATCGAATTCGGATCCCTCGAGAAGCTTATGAAACCCGGGTTTTCCCAAGGGAATGCGATCGATCGAATTCGGATCCCTCGAGAAGCTTATGAAACCCGGGTTTTCCCAAGGG ";
+const tickerGenes = " · WGS_PIPELINE · RNA_SEQ_DE · GATK_BQSR · SNAKEMAKE · DOCKER · BWA-MEM2 · HAPLOTYPECALLER · ANNOVAR · DESEQ2 · SHAP · PYTORCH · SCANPY · FASTQC · MULTIQC · GIAB_BENCHMARK · PHarmGKB · CLINVAR · ";
+const tickerText = tickerSeq + tickerGenes + tickerSeq + tickerGenes;
+const ti = document.getElementById('ticker-inner');
+ti.textContent = tickerText + "  " + tickerText;
+
+// ============ SCROLL ANIMATIONS ============
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ============ CONFIG PANEL ============
+function openConfig() {
+  document.getElementById('config-panel').classList.add('open');
+  document.getElementById('cfg-overlay').classList.add('visible');
+}
+function closeConfig() {
+  document.getElementById('config-panel').classList.remove('open');
+  document.getElementById('cfg-overlay').classList.remove('visible');
+}
+
+function applyConfig() {
+  const name = document.getElementById('cfg-name').value;
+  const tagline = document.getElementById('cfg-tagline').value;
+  const sarcasm = document.getElementById('cfg-sarcasm').value;
+  const location = document.getElementById('cfg-location').value;
+  const avail = document.getElementById('cfg-avail').value;
+  const about = document.getElementById('cfg-about').value;
+  const deg1 = document.getElementById('cfg-deg1').value;
+  const inst1 = document.getElementById('cfg-inst1').value;
+  const yr1 = document.getElementById('cfg-yr1').value;
+  const sar1 = document.getElementById('cfg-sar1').value;
+  const deg2 = document.getElementById('cfg-deg2').value;
+  const inst2 = document.getElementById('cfg-inst2').value;
+  const yr2 = document.getElementById('cfg-yr2').value;
+  const sar2 = document.getElementById('cfg-sar2').value;
+  const email = document.getElementById('cfg-email').value;
+  const github = document.getElementById('cfg-github').value;
+  const linkedin = document.getElementById('cfg-linkedin').value;
+  const scholar = document.getElementById('cfg-scholar').value;
+  const bg = document.getElementById('cfg-color-bg').value;
+  const accent = document.getElementById('cfg-color-accent').value;
+  const accent2 = document.getElementById('cfg-color-accent2').value;
+  const accent3 = document.getElementById('cfg-color-accent3').value;
+
+  // Name
+  const parts = name.trim().split(' ');
+  document.getElementById('hero-first').textContent = parts[0] || 'Your';
+  document.getElementById('hero-last').textContent = parts.slice(1).join(' ') || 'Name';
+  document.getElementById('nav-name').textContent = name.toLowerCase().replace(/\s+/g,'');
+  document.getElementById('footer-name').textContent = name;
+  document.title = name + ' — Bioinformatician';
+
+  // Role
+  document.getElementById('hero-role').textContent = tagline;
+
+  // About text
+  document.getElementById('about-text').innerHTML = '<p>' + about.replace(/\n/g,'</p><p>') + '</p>';
+  document.getElementById('cfg-loc-display').textContent = location + ' → World';
+  document.getElementById('cfg-avail-display').textContent = avail;
+
+  // Education
+  document.getElementById('edu-deg1').textContent = deg1;
+  document.getElementById('edu-inst1').textContent = inst1;
+  document.getElementById('edu-yr1').textContent = yr1;
+  document.getElementById('edu-sar1').textContent = sar1;
+  document.getElementById('edu-deg2').textContent = deg2;
+  document.getElementById('edu-inst2').textContent = inst2;
+  document.getElementById('edu-yr2').textContent = yr2;
+  document.getElementById('edu-sar2').textContent = sar2;
+
+  // Contact
+  document.getElementById('link-email').href = 'mailto:' + email;
+  document.getElementById('display-email').textContent = email;
+  document.getElementById('link-github').href = github;
+  document.getElementById('display-github').textContent = github.replace('https://','');
+  document.getElementById('link-linkedin').href = linkedin;
+  document.getElementById('display-linkedin').textContent = linkedin.replace('https://','');
+  document.getElementById('link-scholar').href = scholar;
+
+  // Colors
+  const root = document.documentElement;
+  root.style.setProperty('--bg', bg);
+  root.style.setProperty('--surface', bg.replace('#','') !== '0a0e0c' ? adjustColor(bg, 10) : '#111a14');
+  root.style.setProperty('--accent', accent);
+  root.style.setProperty('--accent2', accent2);
+  root.style.setProperty('--accent3', accent3);
+
+  showToast('Config applied. Pipeline restarted.');
+  closeConfig();
+}
+
+function adjustColor(hex, amount) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = Math.min(255, (n >> 16) + amount);
+  const g = Math.min(255, ((n >> 8) & 0xff) + amount);
+  const b = Math.min(255, (n & 0xff) + amount);
+  return '#' + [r,g,b].map(v => v.toString(16).padStart(2,'0')).join('');
+}
+
+// ============ EXPORT HTML ============
+function exportHTML() {
+  applyConfig();
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([html], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'portfolio.html';
+  a.click();
+  showToast('Exported! Deploy to GitHub Pages.');
+}
+
+// ============ TOAST ============
+const sarcasmMessages = [
+  "Fetching data... just like your future employer.",
+  "Running alignment... 99% done, 0 reads mapped.",
+  "p = 0.049. Barely significant. Just like this interaction.",
+  "git push origin main --force (the bioinformatician's prayer)",
+  "Error: coffee_level too low. Refill and retry.",
+  "GATK says: Warning: this is fine.",
+  "Pipeline complete. Results pending peer review.",
+  "chmod +x career.sh",
+];
+let toastTimeout;
+function showToast(msg) {
+  clearTimeout(toastTimeout);
+  const t = document.getElementById('toast');
+  t.textContent = '// ' + (msg || sarcasmMessages[Math.floor(Math.random() * sarcasmMessages.length)]);
+  t.classList.add('show');
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// Random toast every 18s
+setInterval(() => {
+  showToast(sarcasmMessages[Math.floor(Math.random() * sarcasmMessages.length)]);
+}, 18000);
+
+// Konami code Easter egg
+let konamiSeq = [];
+const konami = [38,38,40,40,37,39,37,39,66,65];
+document.addEventListener('keydown', e => {
+  konamiSeq.push(e.keyCode);
+  if (konamiSeq.length > 10) konamiSeq.shift();
+  if (JSON.stringify(konamiSeq) === JSON.stringify(konami)) {
+    showToast('// CHEAT_CODE unlocked: +10 publications, -2 years of PhD');
+  }
+});
+</script>
+</body>
+</html>
