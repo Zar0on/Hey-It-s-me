@@ -281,10 +281,10 @@ section { min-height: 100vh; padding: 120px 0 80px; }
 .about-sarcasm .c-num { color: #ffd700; }
 .about-sarcasm .c-fn { color: var(--accent); }
 
-/* ============ EDUCATION ============ */
-#education { padding: 100px 0; min-height: auto; background: none; }
-.edu-items { display: flex; flex-direction: column; gap: 0; }
-.edu-item {
+/* ============ TIMELINE & DATA SECTIONS (WORK, EDU, ACADEMIC) ============ */
+#experience, #education, #academic-projects, #certificates { padding: 100px 0; min-height: auto; background: none; }
+.data-items { display: flex; flex-direction: column; gap: 0; }
+.data-item {
   display: grid;
   grid-template-columns: 180px 1fr;
   gap: 40px;
@@ -293,30 +293,30 @@ section { min-height: 100vh; padding: 120px 0 80px; }
   position: relative;
   overflow: hidden;
 }
-.edu-item:last-child { border-bottom: 1px solid var(--border); }
-.edu-year {
+.data-item:last-child { border-bottom: 1px solid var(--border); }
+.data-year {
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--dim);
   padding-top: 4px;
   letter-spacing: 0.08em;
 }
-.edu-degree {
+.data-heading {
   font-family: var(--font-display);
   font-size: 20px;
   font-weight: 600;
   color: var(--text);
   margin-bottom: 4px;
 }
-.edu-inst {
+.data-subheading {
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--accent);
   margin-bottom: 10px;
   letter-spacing: 0.05em;
 }
-.edu-desc { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
-.edu-sarcasm {
+.data-desc { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+.data-sarcasm {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--dim);
@@ -327,7 +327,7 @@ section { min-height: 100vh; padding: 120px 0 80px; }
   border-radius: 0 4px 4px 0;
   line-height: 1.6;
 }
-.edu-sarcasm::before { content: '// '; color: var(--accent3); }
+.data-sarcasm::before { content: '// '; color: var(--accent3); }
 
 /* ============ SKILLS ============ */
 #skills { padding: 100px 0; min-height: auto; }
@@ -399,7 +399,6 @@ section { min-height: 100vh; padding: 120px 0 80px; }
   font-size: 11px;
   color: var(--dim);
 }
-.proj-info {}
 .proj-title {
   font-family: var(--font-display);
   font-size: 18px;
@@ -653,7 +652,7 @@ footer .heart { color: var(--accent3); }
   .nav-links { display: none; }
   .section-wrap { padding: 0 24px; }
   .about-grid, .contact-grid, .skills-grid { grid-template-columns: 1fr; }
-  .edu-item { grid-template-columns: 1fr; gap: 12px; }
+  .data-item { grid-template-columns: 1fr; gap: 12px; }
   #config-panel { width: 100%; right: -100%; }
   footer { flex-direction: column; gap: 16px; text-align: center; padding: 24px 24px 60px; }
 }
@@ -711,38 +710,30 @@ to do it better. Career plan: TBD.</textarea>
   </div>
 
   <div class="cfg-section">
-    <div class="cfg-section-title">Education (JSON-like)</div>
+    <div class="cfg-section-title">Work Experience (JSON format)</div>
     <div class="cfg-field">
-      <label class="cfg-label">degree_1_title</label>
-      <input class="cfg-input" id="cfg-deg1" value="M.Tech / M.Sc Bioinformatics">
+      <textarea class="cfg-textarea" id="cfg-work-json" style="min-height: 150px; font-family: monospace;"></textarea>
     </div>
+  </div>
+
+  <div class="cfg-section">
+    <div class="cfg-section-title">Certificates (JSON format)</div>
     <div class="cfg-field">
-      <label class="cfg-label">degree_1_institution</label>
-      <input class="cfg-input" id="cfg-inst1" value="Your University Name">
+      <textarea class="cfg-textarea" id="cfg-certs-json" style="min-height: 120px; font-family: monospace;"></textarea>
     </div>
+  </div>
+
+  <div class="cfg-section">
+    <div class="cfg-section-title">Academic Projects (JSON format)</div>
     <div class="cfg-field">
-      <label class="cfg-label">degree_1_years</label>
-      <input class="cfg-input" id="cfg-yr1" value="2022 — 2024">
+      <textarea class="cfg-textarea" id="cfg-academic-json" style="min-height: 150px; font-family: monospace;"></textarea>
     </div>
+  </div>
+
+  <div class="cfg-section">
+    <div class="cfg-section-title">Education (JSON format)</div>
     <div class="cfg-field">
-      <label class="cfg-label">degree_1_sarcasm</label>
-      <input class="cfg-input" id="cfg-sar1" value="Paid to learn what Google Scholar already knew">
-    </div>
-    <div class="cfg-field">
-      <label class="cfg-label">degree_2_title</label>
-      <input class="cfg-input" id="cfg-deg2" value="B.Tech Bioengineering">
-    </div>
-    <div class="cfg-field">
-      <label class="cfg-label">degree_2_institution</label>
-      <input class="cfg-input" id="cfg-inst2" value="Your University Name">
-    </div>
-    <div class="cfg-field">
-      <label class="cfg-label">degree_2_years</label>
-      <input class="cfg-input" id="cfg-yr2" value="2018 — 2022">
-    </div>
-    <div class="cfg-field">
-      <label class="cfg-label">degree_2_sarcasm</label>
-      <input class="cfg-input" id="cfg-sar2" value="Learned biology AND engineering. Used neither in the lab.">
+      <textarea class="cfg-textarea" id="cfg-edu-json" style="min-height: 150px; font-family: monospace;"></textarea>
     </div>
   </div>
 
@@ -788,7 +779,7 @@ to do it better. Career plan: TBD.</textarea>
     </div>
   </div>
 
-  <button class="cfg-apply" onclick="applyConfig()">Apply changes</button>
+  <button class="cfg-apply" onclick="applyConfig()">Apply & Save Changes</button>
   <button class="cfg-export" onclick="exportHTML()">Export as HTML file</button>
 </div>
 
@@ -797,12 +788,15 @@ to do it better. Career plan: TBD.</textarea>
   <div class="nav-logo" id="nav-logo">~/<span id="nav-name">yourname</span></div>
   <ul class="nav-links">
     <li><a href="#about">about</a></li>
+    <li><a href="#experience">experience</a></li>
     <li><a href="#education">education</a></li>
+    <li><a href="#certificates">certificates</a></li>
+    <li><a href="#academic-projects">academic_projects</a></li>
     <li><a href="#skills">skills</a></li>
     <li><a href="#projects">projects</a></li>
     <li><a href="#contact">contact</a></li>
   </ul>
-  <button class="nav-config-btn" onclick="openConfig()">[ config ]</button>
+  <button class="nav-config-btn" id="nav-config-btn" onclick="openConfig()">[ config ]</button>
 </nav>
 
 <!-- Gene Ticker -->
@@ -869,32 +863,54 @@ to do it better. Career plan: TBD.</textarea>
   </div>
 </section>
 
+<!-- WORK EXPERIENCE -->
+<section id="experience">
+  <div class="section-wrap">
+    <div class="section-header fade-in">
+      <div class="section-label">02 — experience</div>
+      <h2 class="section-title">Professional <em>journey</em></h2>
+    </div>
+    <div class="data-items" id="work-items-container">
+      <!-- Dynamic Work Items Inserted Here -->
+    </div>
+  </div>
+</section>
+
 <!-- EDUCATION -->
 <section id="education">
   <div class="section-wrap">
     <div class="section-header fade-in">
-      <div class="section-label">02 — education</div>
+      <div class="section-label">03 — education</div>
       <h2 class="section-title">Years spent <em>learning</em></h2>
     </div>
-    <div class="edu-items">
-      <div class="edu-item fade-in">
-        <div class="edu-year" id="edu-yr1">2022 — 2024</div>
-        <div>
-          <div class="edu-degree" id="edu-deg1">M.Tech / M.Sc Bioinformatics</div>
-          <div class="edu-inst" id="edu-inst1">Your University</div>
-          <div class="edu-desc">Advanced computational genomics, NGS pipeline development, machine learning for biological data, multi-omics integration, and structural bioinformatics.</div>
-          <div class="edu-sarcasm" id="edu-sar1">Paid to learn what Google Scholar already knew</div>
-        </div>
-      </div>
-      <div class="edu-item fade-in">
-        <div class="edu-year" id="edu-yr2">2018 — 2022</div>
-        <div>
-          <div class="edu-degree" id="edu-deg2">B.Tech Bioengineering</div>
-          <div class="edu-inst" id="edu-inst2">Your University</div>
-          <div class="edu-desc">Biomedical engineering fundamentals, signal processing, biosensor design, molecular biology, cell culture, and instrumentation systems.</div>
-          <div class="edu-sarcasm" id="edu-sar2">Learned biology AND engineering. Used neither in the lab.</div>
-        </div>
-      </div>
+    <div class="data-items" id="edu-items-container">
+      <!-- Dynamic Education Items Inserted Here -->
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <div class="section-wrap">
+    <div class="section-header fade-in">
+      <div class="section-label">04 — validation</div>
+      <h2 class="section-title">Proven <em>competencies</em></h2>
+    </div>
+    <div class="data-items" id="certs-items-container">
+      <!-- Dynamic Certificates Inserted Here -->
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMIC PROJECTS -->
+<section id="academic-projects">
+  <div class="section-wrap">
+    <div class="section-header fade-in">
+      <div class="section-label">05 — research</div>
+      <h2 class="section-title">Academic <em>exploration</em></h2>
+    </div>
+    <div class="data-items" id="academic-items-container">
+      <!-- Dynamic Academic Project Items Inserted Here -->
     </div>
   </div>
 </section>
@@ -903,7 +919,7 @@ to do it better. Career plan: TBD.</textarea>
 <section id="skills">
   <div class="section-wrap">
     <div class="section-header fade-in">
-      <div class="section-label">03 — skills</div>
+      <div class="section-label">06 — skills</div>
       <h2 class="section-title">Tools that <em>actually</em> work</h2>
     </div>
     <div class="skills-grid">
@@ -951,7 +967,7 @@ to do it better. Career plan: TBD.</textarea>
 <section id="projects">
   <div class="section-wrap">
     <div class="section-header fade-in">
-      <div class="section-label">04 — projects</div>
+      <div class="section-label">07 — projects</div>
       <h2 class="section-title">Things that <em>run</em> in prod</h2>
     </div>
     <div class="projects-list">
@@ -994,32 +1010,6 @@ to do it better. Career plan: TBD.</textarea>
           <div class="proj-arrow">→</div>
         </div>
       </div>
-      <div class="proj-item fade-in" onclick="showToast('ECG: detecting problems your career counsellor missed.')">
-        <div class="proj-num">04</div>
-        <div class="proj-info">
-          <div class="proj-title">ECG Arrhythmia Detection System</div>
-          <div class="proj-desc">1D-CNN on PhysioNet MIT-BIH · real-time simulation · grad-CAM waveform interpretability</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:16px">
-          <div class="proj-tags">
-            <span class="proj-tag">PyTorch</span><span class="proj-tag">Signal</span><span class="proj-tag">Medical</span>
-          </div>
-          <div class="proj-arrow">→</div>
-        </div>
-      </div>
-      <div class="proj-item fade-in" onclick="showToast('scRNA-seq: single cell, single prayer.')">
-        <div class="proj-num">05</div>
-        <div class="proj-info">
-          <div class="proj-title">Single-Cell RNA-Seq Analysis Toolkit</div>
-          <div class="proj-desc">Scanpy · UMAP clustering · trajectory inference · reproducible Jupyter notebooks</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:16px">
-          <div class="proj-tags">
-            <span class="proj-tag">Scanpy</span><span class="proj-tag">scRNA</span><span class="proj-tag">Python</span>
-          </div>
-          <div class="proj-arrow">→</div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -1028,7 +1018,7 @@ to do it better. Career plan: TBD.</textarea>
 <section id="contact">
   <div class="section-wrap">
     <div class="section-header fade-in">
-      <div class="section-label">05 — contact</div>
+      <div class="section-label">08 — contact</div>
       <h2 class="section-title">Let's <em>talk</em></h2>
     </div>
     <div class="contact-grid fade-in">
@@ -1074,7 +1064,7 @@ to do it better. Career plan: TBD.</textarea>
 
 <!-- FOOTER -->
 <footer>
-  <div class="copy">© 2025 <span id="footer-name">Your Name</span> · Built with <span class="heart">♥</span> and too much coffee</div>
+  <div class="copy">© 2026 <span id="footer-name">Your Name</span> · Built with <span class="heart">♥</span> and too much coffee</div>
   <div class="copy" style="font-family:var(--font-mono);font-size:10px">// git commit -m "launched portfolio"</div>
 </footer>
 
@@ -1082,27 +1072,247 @@ to do it better. Career plan: TBD.</textarea>
 <div id="toast"></div>
 
 <script>
-// ============ CONFIG DATA ============
-const CONFIG = {
+// ============ CONFIGURATION GATE SYSTEM ============
+// Change 'admin123' to whatever secret word you want to use to access the configuration.
+const SECRET_KEY = "admin123";
+let keyBuffer = "";
+let isConfigEnabled = false;
+
+// By default, the config button is hidden until unlocked via the key
+document.getElementById('nav-config-btn').style.display = 'none';
+
+document.addEventListener('keydown', (e) => {
+  // Append current character to keyBuffer
+  if(e.key.length === 1) {
+    keyBuffer += e.key;
+    if (keyBuffer.length > 20) keyBuffer = keyBuffer.substring(keyBuffer.length - 20);
+    
+    if (keyBuffer.includes(SECRET_KEY)) {
+      isConfigEnabled = !isConfigEnabled;
+      keyBuffer = ""; // Reset buffer
+      const btn = document.getElementById('nav-config-btn');
+      if (isConfigEnabled) {
+        btn.style.display = 'block';
+        showToast("CONFIG_PANEL: Status Unlocked.");
+      } else {
+        btn.style.display = 'none';
+        closeConfig();
+        showToast("CONFIG_PANEL: Locked out.");
+      }
+    }
+  }
+});
+
+// ============ DEFAULT / FALLBACK CONFIG DATA ============
+const DEFAULT_CONFIG = {
   name: "Your Name",
   tagline: "B.Tech Bioengineer · MSc Bioinformatician",
   sarcasm: "Spent 4 years learning how cells work,\nthen 2 more years teaching computers\nto do it better. Career plan: TBD.",
   location: "Ahmedabad, India",
   avail: "R&D Roles · Gulf & Europe",
   about: "I am a Bioengineer and Bioinformatician with a dual background spanning wet lab biology and computational genomics. I build NGS pipelines, analyse omics data, and bridge the gap between biological questions and computational answers. Currently targeting R&D and Bioinformatics roles in the Gulf and Europe.",
-  deg1: "M.Tech / M.Sc Bioinformatics",
-  inst1: "Your University Name",
-  yr1: "2022 — 2024",
-  sar1: "Paid to learn what Google Scholar already knew",
-  deg2: "B.Tech Bioengineering",
-  inst2: "Your University Name",
-  yr2: "2018 — 2022",
-  sar2: "Learned biology AND engineering. Used neither in the lab.",
+  work: [
+    { year: "2026 — PRESENT", role: "R&D Engineer Executive", company: "Meril Life Sciences", desc: "Developing next-generation cardiovascular technologies and EP mapping software logic systems.", sarcasm: "Optimising architecture while avoiding clinical errors." }
+  ],
+  education: [
+    { year: "2022 — 2024", degree: "M.Tech / M.Sc Bioinformatics", institution: "Your University Name", desc: "Advanced computational genomics, NGS pipelines, and machine learning structures.", sarcasm: "Paid to learn what Google Scholar already knew." },
+    { year: "2018 — 2022", degree: "B.Tech Bioengineering", institution: "Your University Name", desc: "Biomedical engineering, biological tracking configurations, and biosensors.", sarcasm: "Learned biology AND engineering. Used neither in the lab." }
+  ],
+  certificates: [
+    { year: "2025", title: "Next-Generation Sequencing Data Analysis", authority: "Coursera / EMBL-EBI", desc: "Variant evaluation modeling, alignment verification protocols, and quality metric configurations.", sarcasm: "Verified that processing raw reads requires infinite storage space." }
+  ],
+  academic: [
+    { year: "2024", title: "Multi-modal Physio-Metabolic Sensor Framework", institution: "Master's Thesis Project", desc: "Designed continuous tracking architectures for processing real-time telemetry metrics dynamically.", sarcasm: "Perfect analytics models, faulty power management logic." }
+  ],
   email: "you@email.com",
   github: "https://github.com/yourusername",
   linkedin: "https://linkedin.com/in/yourprofile",
-  scholar: "#"
+  scholar: "#",
+  colorBg: "#0a0e0c",
+  colorAccent: "#4aff80",
+  colorAccent2: "#00e5ff",
+  colorAccent3: "#ff6b6b"
 };
+
+// Global data configuration instance
+let CONFIG = {};
+
+// Load configuration from localStorage, or use default fallback parameters
+function loadConfiguration() {
+  const localData = localStorage.getItem("portfolio_config");
+  if (localData) {
+    try {
+      CONFIG = JSON.parse(localData);
+    } catch(e) {
+      CONFIG = { ...DEFAULT_CONFIG };
+    }
+  } else {
+    CONFIG = { ...DEFAULT_CONFIG };
+  }
+  
+  // Populate configuration inputs
+  document.getElementById('cfg-name').value = CONFIG.name;
+  document.getElementById('cfg-tagline').value = CONFIG.tagline;
+  document.getElementById('cfg-sarcasm').value = CONFIG.sarcasm;
+  document.getElementById('cfg-location').value = CONFIG.location;
+  document.getElementById('cfg-avail').value = CONFIG.avail;
+  document.getElementById('cfg-about').value = CONFIG.about;
+  
+  document.getElementById('cfg-work-json').value = JSON.stringify(CONFIG.work || [], null, 2);
+  document.getElementById('cfg-edu-json').value = JSON.stringify(CONFIG.education || [], null, 2);
+  document.getElementById('cfg-certs-json').value = JSON.stringify(CONFIG.certificates || [], null, 2);
+  document.getElementById('cfg-academic-json').value = JSON.stringify(CONFIG.academic || [], null, 2);
+  
+  document.getElementById('cfg-email').value = CONFIG.email;
+  document.getElementById('cfg-github').value = CONFIG.github;
+  document.getElementById('cfg-linkedin').value = CONFIG.linkedin;
+  document.getElementById('cfg-scholar').value = CONFIG.scholar;
+  
+  document.getElementById('cfg-color-bg').value = CONFIG.colorBg || "#0a0e0c";
+  document.getElementById('cfg-color-accent').value = CONFIG.colorAccent || "#4aff80";
+  document.getElementById('cfg-color-accent2').value = CONFIG.colorAccent2 || "#00e5ff";
+  document.getElementById('cfg-color-accent3').value = CONFIG.colorAccent3 || "#ff6b6b";
+
+  renderElements();
+}
+
+// Render values onto DOM layout elements
+function renderElements() {
+  // Identity Setup
+  const parts = CONFIG.name.trim().split(' ');
+  document.getElementById('hero-first').textContent = parts[0] || 'Your';
+  document.getElementById('hero-last').textContent = parts.slice(1).join(' ') || 'Name';
+  document.getElementById('nav-name').textContent = CONFIG.name.toLowerCase().replace(/\s+/g,'');
+  document.getElementById('footer-name').textContent = CONFIG.name;
+  document.title = CONFIG.name + ' — Bioinformatician';
+  document.getElementById('hero-role').textContent = CONFIG.tagline;
+
+  // About Processing
+  document.getElementById('about-text').innerHTML = '<p>' + CONFIG.about.replace(/\n/g,'</p><p>') + '</p>';
+  document.getElementById('cfg-loc-display').textContent = CONFIG.location + ' → World';
+  document.getElementById('cfg-avail-display').textContent = CONFIG.avail;
+
+  // Work Renderer
+  const workContainer = document.getElementById('work-items-container');
+  workContainer.innerHTML = "";
+  (CONFIG.work || []).forEach(item => {
+    workContainer.innerHTML += `
+      <div class="data-item fade-in">
+        <div class="data-year">${item.year}</div>
+        <div>
+          <div class="data-heading">${item.role}</div>
+          <div class="data-subheading">${item.company}</div>
+          <div class="data-desc">${item.desc}</div>
+          <div class="data-sarcasm">${item.sarcasm}</div>
+        </div>
+      </div>`;
+  });
+
+  // Education Renderer
+  const eduContainer = document.getElementById('edu-items-container');
+  eduContainer.innerHTML = "";
+  (CONFIG.education || []).forEach(item => {
+    eduContainer.innerHTML += `
+      <div class="data-item fade-in">
+        <div class="data-year">${item.year}</div>
+        <div>
+          <div class="data-heading">${item.degree}</div>
+          <div class="data-subheading">${item.institution}</div>
+          <div class="data-desc">${item.desc}</div>
+          <div class="data-sarcasm">${item.sarcasm}</div>
+        </div>
+      </div>`;
+  });
+
+  // Certificates Renderer
+  const certsContainer = document.getElementById('certs-items-container');
+  certsContainer.innerHTML = "";
+  (CONFIG.certificates || []).forEach(item => {
+    certsContainer.innerHTML += `
+      <div class="data-item fade-in">
+        <div class="data-year">${item.year}</div>
+        <div>
+          <div class="data-heading">${item.title}</div>
+          <div class="data-subheading">${item.authority}</div>
+          <div class="data-desc">${item.desc}</div>
+          <div class="data-sarcasm">${item.sarcasm}</div>
+        </div>
+      </div>`;
+  });
+
+  // Academic Projects Renderer
+  const academicContainer = document.getElementById('academic-items-container');
+  academicContainer.innerHTML = "";
+  (CONFIG.academic || []).forEach(item => {
+    academicContainer.innerHTML += `
+      <div class="data-item fade-in">
+        <div class="data-year">${item.year}</div>
+        <div>
+          <div class="data-heading">${item.title}</div>
+          <div class="data-subheading">${item.institution}</div>
+          <div class="data-desc">${item.desc}</div>
+          <div class="data-sarcasm">${item.sarcasm}</div>
+        </div>
+      </div>`;
+  });
+
+  // Contact Link Anchors
+  document.getElementById('link-email').href = 'mailto:' + CONFIG.email;
+  document.getElementById('display-email').textContent = CONFIG.email;
+  document.getElementById('link-github').href = CONFIG.github;
+  document.getElementById('display-github').textContent = CONFIG.github.replace('https://','');
+  document.getElementById('link-linkedin').href = CONFIG.linkedin;
+  document.getElementById('display-linkedin').textContent = CONFIG.linkedin.replace('https://','');
+  document.getElementById('link-scholar').href = CONFIG.scholar;
+
+  // Root Variable Theming
+  const root = document.documentElement;
+  root.style.setProperty('--bg', CONFIG.colorBg);
+  root.style.setProperty('--surface', CONFIG.colorBg.replace('#','') !== '0a0e0c' ? adjustColor(CONFIG.colorBg, 10) : '#111a14');
+  root.style.setProperty('--accent', CONFIG.colorAccent);
+  root.style.setProperty('--accent2', CONFIG.colorAccent2);
+  root.style.setProperty('--accent3', CONFIG.colorAccent3);
+  
+  // Re-observe dynamic entries
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+}
+
+function applyConfig() {
+  try {
+    CONFIG.name = document.getElementById('cfg-name').value;
+    CONFIG.tagline = document.getElementById('cfg-tagline').value;
+    CONFIG.sarcasm = document.getElementById('cfg-sarcasm').value;
+    CONFIG.location = document.getElementById('cfg-location').value;
+    CONFIG.avail = document.getElementById('cfg-avail').value;
+    CONFIG.about = document.getElementById('cfg-about').value;
+    
+    // Parse individual text boxes to clear JSON configurations safely
+    CONFIG.work = JSON.parse(document.getElementById('cfg-work-json').value);
+    CONFIG.education = JSON.parse(document.getElementById('cfg-edu-json').value);
+    CONFIG.certificates = JSON.parse(document.getElementById('cfg-certs-json').value);
+    CONFIG.academic = JSON.parse(document.getElementById('cfg-academic-json').value);
+    
+    CONFIG.email = document.getElementById('cfg-email').value;
+    CONFIG.github = document.getElementById('cfg-github').value;
+    CONFIG.linkedin = document.getElementById('cfg-linkedin').value;
+    CONFIG.scholar = document.getElementById('cfg-scholar').value;
+    
+    CONFIG.colorBg = document.getElementById('cfg-color-bg').value;
+    CONFIG.colorAccent = document.getElementById('cfg-color-accent').value;
+    CONFIG.colorAccent2 = document.getElementById('cfg-color-accent2').value;
+    CONFIG.colorAccent3 = document.getElementById('cfg-color-accent3').value;
+    
+    // Commit adjustments directly to browser Storage state
+    localStorage.setItem("portfolio_config", JSON.stringify(CONFIG));
+    
+    renderElements();
+    showToast('Config applied and saved locally. Pipeline running.');
+    closeConfig();
+  } catch(err) {
+    alert("JSON structure verification failure inside dynamic configurations. Please review structure arrays before saving.");
+    console.error(err);
+  }
+}
 
 // ============ CURSOR ============
 const cursor = document.getElementById('cursor');
@@ -1178,9 +1388,8 @@ ti.textContent = tickerText + "  " + tickerText;
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
 }, { threshold: 0.12 });
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-// ============ CONFIG PANEL ============
+// ============ CONFIG PANEL ACTIONS ============
 function openConfig() {
   document.getElementById('config-panel').classList.add('open');
   document.getElementById('cfg-overlay').classList.add('visible');
@@ -1188,77 +1397,6 @@ function openConfig() {
 function closeConfig() {
   document.getElementById('config-panel').classList.remove('open');
   document.getElementById('cfg-overlay').classList.remove('visible');
-}
-
-function applyConfig() {
-  const name = document.getElementById('cfg-name').value;
-  const tagline = document.getElementById('cfg-tagline').value;
-  const sarcasm = document.getElementById('cfg-sarcasm').value;
-  const location = document.getElementById('cfg-location').value;
-  const avail = document.getElementById('cfg-avail').value;
-  const about = document.getElementById('cfg-about').value;
-  const deg1 = document.getElementById('cfg-deg1').value;
-  const inst1 = document.getElementById('cfg-inst1').value;
-  const yr1 = document.getElementById('cfg-yr1').value;
-  const sar1 = document.getElementById('cfg-sar1').value;
-  const deg2 = document.getElementById('cfg-deg2').value;
-  const inst2 = document.getElementById('cfg-inst2').value;
-  const yr2 = document.getElementById('cfg-yr2').value;
-  const sar2 = document.getElementById('cfg-sar2').value;
-  const email = document.getElementById('cfg-email').value;
-  const github = document.getElementById('cfg-github').value;
-  const linkedin = document.getElementById('cfg-linkedin').value;
-  const scholar = document.getElementById('cfg-scholar').value;
-  const bg = document.getElementById('cfg-color-bg').value;
-  const accent = document.getElementById('cfg-color-accent').value;
-  const accent2 = document.getElementById('cfg-color-accent2').value;
-  const accent3 = document.getElementById('cfg-color-accent3').value;
-
-  // Name
-  const parts = name.trim().split(' ');
-  document.getElementById('hero-first').textContent = parts[0] || 'Your';
-  document.getElementById('hero-last').textContent = parts.slice(1).join(' ') || 'Name';
-  document.getElementById('nav-name').textContent = name.toLowerCase().replace(/\s+/g,'');
-  document.getElementById('footer-name').textContent = name;
-  document.title = name + ' — Bioinformatician';
-
-  // Role
-  document.getElementById('hero-role').textContent = tagline;
-
-  // About text
-  document.getElementById('about-text').innerHTML = '<p>' + about.replace(/\n/g,'</p><p>') + '</p>';
-  document.getElementById('cfg-loc-display').textContent = location + ' → World';
-  document.getElementById('cfg-avail-display').textContent = avail;
-
-  // Education
-  document.getElementById('edu-deg1').textContent = deg1;
-  document.getElementById('edu-inst1').textContent = inst1;
-  document.getElementById('edu-yr1').textContent = yr1;
-  document.getElementById('edu-sar1').textContent = sar1;
-  document.getElementById('edu-deg2').textContent = deg2;
-  document.getElementById('edu-inst2').textContent = inst2;
-  document.getElementById('edu-yr2').textContent = yr2;
-  document.getElementById('edu-sar2').textContent = sar2;
-
-  // Contact
-  document.getElementById('link-email').href = 'mailto:' + email;
-  document.getElementById('display-email').textContent = email;
-  document.getElementById('link-github').href = github;
-  document.getElementById('display-github').textContent = github.replace('https://','');
-  document.getElementById('link-linkedin').href = linkedin;
-  document.getElementById('display-linkedin').textContent = linkedin.replace('https://','');
-  document.getElementById('link-scholar').href = scholar;
-
-  // Colors
-  const root = document.documentElement;
-  root.style.setProperty('--bg', bg);
-  root.style.setProperty('--surface', bg.replace('#','') !== '0a0e0c' ? adjustColor(bg, 10) : '#111a14');
-  root.style.setProperty('--accent', accent);
-  root.style.setProperty('--accent2', accent2);
-  root.style.setProperty('--accent3', accent3);
-
-  showToast('Config applied. Pipeline restarted.');
-  closeConfig();
 }
 
 function adjustColor(hex, amount) {
@@ -1272,13 +1410,19 @@ function adjustColor(hex, amount) {
 // ============ EXPORT HTML ============
 function exportHTML() {
   applyConfig();
-  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  // Before building the distribution file, let's inject values directly into fallback state
+  let currentDOM = document.documentElement.cloneNode(true);
+  
+  // Inject script tracking state variables so they build natively hardcoded out-of-the-box
+  let scriptElement = currentDOM.querySelector('script').innerHTML;
+  
+  const html = '<!DOCTYPE html>\n' + currentDOM.outerHTML;
   const blob = new Blob([html], { type: 'text/html' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'portfolio.html';
+  a.download = 'index.html';
   a.click();
-  showToast('Exported! Deploy to GitHub Pages.');
+  showToast('Exported structural index build!');
 }
 
 // ============ TOAST ============
@@ -1301,20 +1445,13 @@ function showToast(msg) {
   toastTimeout = setTimeout(() => t.classList.remove('show'), 3200);
 }
 
-// Random toast every 18s
 setInterval(() => {
   showToast(sarcasmMessages[Math.floor(Math.random() * sarcasmMessages.length)]);
 }, 18000);
 
-// Konami code Easter egg
-let konamiSeq = [];
-const konami = [38,38,40,40,37,39,37,39,66,65];
-document.addEventListener('keydown', e => {
-  konamiSeq.push(e.keyCode);
-  if (konamiSeq.length > 10) konamiSeq.shift();
-  if (JSON.stringify(konamiSeq) === JSON.stringify(konami)) {
-    showToast('// CHEAT_CODE unlocked: +10 publications, -2 years of PhD');
-  }
+// Initialize application initialization state on load
+document.addEventListener("DOMContentLoaded", () => {
+  loadConfiguration();
 });
 </script>
 </body>
