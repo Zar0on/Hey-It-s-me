@@ -3,14 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title id="page-title">Your Name — Bioinformatician</title>
+<title id="page-title">Bilal Mansoori — Bioinformatician</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Fraunces:ital,wght@0,300;0,600;1,300;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-/* ============ CONFIG (edit these!) ============ */
+/* ============ CONFIG THEME COLORS ============ */
 :root {
-  --name: "Your Name";
   --bg: #0a0e0c;
   --surface: #111a14;
   --surface2: #172018;
@@ -111,7 +110,7 @@ nav {
   letter-spacing: 0.1em;
 }
 .nav-logo span { color: var(--muted); }
-.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links { display: flex; gap: 32px; list-style: none; margin-left: auto; }
 .nav-links a {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -131,19 +130,6 @@ nav {
 }
 .nav-links a:hover { color: var(--accent); }
 .nav-links a:hover::after { width: 100%; }
-.nav-config-btn {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  padding: 6px 14px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--accent);
-  cursor: pointer;
-  transition: all 0.2s;
-  letter-spacing: 0.05em;
-}
-.nav-config-btn:hover { background: rgba(74,255,128,0.08); border-color: var(--accent); }
 
 /* ============ MAIN LAYOUT ============ */
 main { position: relative; z-index: 10; }
@@ -231,7 +217,6 @@ section { min-height: 100vh; padding: 120px 0 80px; }
   align-items: center;
   gap: 8px;
   border: none;
-  font-size: 12px;
 }
 .btn-primary { background: var(--accent); color: #000; font-weight: 500; }
 .btn-primary:hover { background: #fff; transform: translateY(-2px); }
@@ -281,7 +266,7 @@ section { min-height: 100vh; padding: 120px 0 80px; }
 .about-sarcasm .c-num { color: #ffd700; }
 .about-sarcasm .c-fn { color: var(--accent); }
 
-/* ============ TIMELINE & DATA SECTIONS (WORK, EDU, ACADEMIC) ============ */
+/* ============ TIMELINE DATA SECTIONS ============ */
 #experience, #education, #academic-projects, #certificates { padding: 100px 0; min-height: auto; background: none; }
 .data-items { display: flex; flex-direction: column; gap: 0; }
 .data-item {
@@ -471,143 +456,6 @@ footer {
 footer .copy { font-family: var(--font-mono); font-size: 11px; color: var(--dim); }
 footer .heart { color: var(--accent3); }
 
-/* ============ CONFIG PANEL ============ */
-#config-panel {
-  position: fixed;
-  top: 0; right: -480px;
-  width: 460px;
-  height: 100vh;
-  background: #0d1610;
-  border-left: 1px solid var(--border);
-  z-index: 500;
-  transition: right 0.4s cubic-bezier(0.25,0.8,0.25,1);
-  overflow-y: auto;
-  padding: 0 0 80px;
-}
-#config-panel.open { right: 0; }
-.cfg-header {
-  padding: 24px 28px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky;
-  top: 0;
-  background: #0d1610;
-  z-index: 2;
-}
-.cfg-title {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--accent);
-  letter-spacing: 0.1em;
-}
-.cfg-close {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 18px;
-  width: 32px;
-  height: 32px;
-  border-radius: 4px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-  font-family: var(--font-mono);
-  line-height: 1;
-}
-.cfg-close:hover { border-color: var(--accent3); color: var(--accent3); }
-.cfg-section {
-  padding: 24px 28px;
-  border-bottom: 1px solid var(--border);
-}
-.cfg-section-title {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--dim);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  margin-bottom: 20px;
-}
-.cfg-field { margin-bottom: 18px; }
-.cfg-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-  display: block;
-  margin-bottom: 8px;
-  letter-spacing: 0.05em;
-}
-.cfg-input, .cfg-textarea, .cfg-select {
-  width: 100%;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  padding: 10px 14px;
-  outline: none;
-  transition: border-color 0.2s;
-}
-.cfg-input:focus, .cfg-textarea:focus, .cfg-select:focus { border-color: var(--accent); }
-.cfg-textarea { min-height: 80px; resize: vertical; }
-.cfg-select option { background: #0a0e0c; }
-.cfg-color-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.cfg-color-field { display: flex; align-items: center; gap: 10px; }
-.cfg-color-field input[type=color] {
-  width: 36px; height: 36px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: none;
-  cursor: pointer;
-  padding: 2px;
-}
-.cfg-color-label { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
-.cfg-apply {
-  width: calc(100% - 56px);
-  margin: 20px 28px 0;
-  padding: 12px;
-  background: var(--accent);
-  color: #000;
-  border: none;
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  letter-spacing: 0.08em;
-  transition: background 0.2s;
-}
-.cfg-apply:hover { background: #fff; }
-.cfg-export {
-  width: calc(100% - 56px);
-  margin: 10px 28px 0;
-  padding: 12px;
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  cursor: pointer;
-  letter-spacing: 0.08em;
-  transition: all 0.2s;
-}
-.cfg-export:hover { border-color: var(--accent); color: var(--accent); }
-.cfg-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.6);
-  z-index: 499;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s;
-}
-.cfg-overlay.visible { opacity: 1; pointer-events: all; }
-
 /* ============ SARCASM TOAST ============ */
 #toast {
   position: fixed;
@@ -653,139 +501,18 @@ footer .heart { color: var(--accent3); }
   .section-wrap { padding: 0 24px; }
   .about-grid, .contact-grid, .skills-grid { grid-template-columns: 1fr; }
   .data-item { grid-template-columns: 1fr; gap: 12px; }
-  #config-panel { width: 100%; right: -100%; }
   footer { flex-direction: column; gap: 16px; text-align: center; padding: 24px 24px 60px; }
 }
 </style>
 </head>
 <body>
 
-<!-- Custom cursor -->
 <div id="cursor"></div>
 
-<!-- DNA Canvas -->
 <canvas id="dna-canvas"></canvas>
 
-<!-- Config overlay -->
-<div class="cfg-overlay" id="cfg-overlay" onclick="closeConfig()"></div>
-
-<!-- Config Panel -->
-<div id="config-panel">
-  <div class="cfg-header">
-    <span class="cfg-title">// config.yaml</span>
-    <button class="cfg-close" onclick="closeConfig()">×</button>
-  </div>
-
-  <div class="cfg-section">
-    <div class="cfg-section-title">Identity</div>
-    <div class="cfg-field">
-      <label class="cfg-label">full_name</label>
-      <input class="cfg-input" id="cfg-name" placeholder="Your Full Name" value="Your Name">
-    </div>
-    <div class="cfg-field">
-      <label class="cfg-label">tagline</label>
-      <input class="cfg-input" id="cfg-tagline" placeholder="B.Tech Bioengineer · MSc Bioinformatician" value="B.Tech Bioengineer · MSc Bioinformatician">
-    </div>
-    <div class="cfg-field">
-      <label class="cfg-label">hero_sarcasm_comment (the code block joke)</label>
-      <textarea class="cfg-textarea" id="cfg-sarcasm">Spent 4 years learning how cells work,
-then 2 more years teaching computers
-to do it better. Career plan: TBD.</textarea>
-    </div>
-    <div class="cfg-field">
-      <label class="cfg-label">location</label>
-      <input class="cfg-input" id="cfg-location" placeholder="Ahmedabad, India" value="Ahmedabad, India">
-    </div>
-    <div class="cfg-field">
-      <label class="cfg-label">available_for</label>
-      <input class="cfg-input" id="cfg-avail" placeholder="R&D Roles · Gulf & Europe" value="R&D Roles · Gulf & Europe">
-    </div>
-  </div>
-
-  <div class="cfg-section">
-    <div class="cfg-section-title">About paragraph</div>
-    <div class="cfg-field">
-      <textarea class="cfg-textarea" id="cfg-about" style="min-height:120px">I am a Bioengineer and Bioinformatician with a dual background spanning wet lab biology and computational genomics. I build NGS pipelines, analyse omics data, and bridge the gap between biological questions and computational answers. Currently targeting R&D and bioinformatics roles in the Gulf and Europe.</textarea>
-    </div>
-  </div>
-
-  <div class="cfg-section">
-    <div class="cfg-section-title">Work Experience (JSON format)</div>
-    <div class="cfg-field">
-      <textarea class="cfg-textarea" id="cfg-work-json" style="min-height: 150px; font-family: monospace;"></textarea>
-    </div>
-  </div>
-
-  <div class="cfg-section">
-    <div class="cfg-section-title">Certificates (JSON format)</div>
-    <div class="cfg-field">
-      <textarea class="cfg-textarea" id="cfg-certs-json" style="min-height: 120px; font-family: monospace;"></textarea>
-    </div>
-  </div>
-
-  <div class="cfg-section">
-    <div class="cfg-section-title">Academic Projects (JSON format)</div>
-    <div class="cfg-field">
-      <textarea class="cfg-textarea" id="cfg-academic-json" style="min-height: 150px; font-family: monospace;"></textarea>
-    </div>
-  </div>
-
-  <div class="cfg-section">
-    <div class="cfg-section-title">Education (JSON format)</div>
-    <div class="cfg-field">
-      <textarea class="cfg-textarea" id="cfg-edu-json" style="min-height: 150px; font-family: monospace;"></textarea>
-    </div>
-  </div>
-
-  <div class="cfg-section">
-    <div class="cfg-section-title">Contact & Social</div>
-    <div class="cfg-field">
-      <label class="cfg-label">email</label>
-      <input class="cfg-input" id="cfg-email" value="you@email.com">
-    </div>
-    <div class="cfg-field">
-      <label class="cfg-label">github_url</label>
-      <input class="cfg-input" id="cfg-github" value="https://github.com/yourusername">
-    </div>
-    <div class="cfg-field">
-      <label class="cfg-label">linkedin_url</label>
-      <input class="cfg-input" id="cfg-linkedin" value="https://linkedin.com/in/yourprofile">
-    </div>
-    <div class="cfg-field">
-      <label class="cfg-label">google_scholar_url</label>
-      <input class="cfg-input" id="cfg-scholar" value="#">
-    </div>
-  </div>
-
-  <div class="cfg-section">
-    <div class="cfg-section-title">Theme Colors</div>
-    <div class="cfg-color-row">
-      <div class="cfg-color-field">
-        <input type="color" id="cfg-color-bg" value="#0a0e0c">
-        <span class="cfg-color-label">background</span>
-      </div>
-      <div class="cfg-color-field">
-        <input type="color" id="cfg-color-accent" value="#4aff80">
-        <span class="cfg-color-label">accent</span>
-      </div>
-      <div class="cfg-color-field">
-        <input type="color" id="cfg-color-accent2" value="#00e5ff">
-        <span class="cfg-color-label">accent 2</span>
-      </div>
-      <div class="cfg-color-field">
-        <input type="color" id="cfg-color-accent3" value="#ff6b6b">
-        <span class="cfg-color-label">accent 3</span>
-      </div>
-    </div>
-  </div>
-
-  <button class="cfg-apply" onclick="applyConfig()">Apply & Save Changes</button>
-  <button class="cfg-export" onclick="exportHTML()">Export as HTML file</button>
-</div>
-
-<!-- Nav -->
 <nav>
-  <div class="nav-logo" id="nav-logo">~/<span id="nav-name">yourname</span></div>
+  <div class="nav-logo" id="nav-logo">~/<span>bilalmansoori</span></div>
   <ul class="nav-links">
     <li><a href="#about">about</a></li>
     <li><a href="#experience">experience</a></li>
@@ -796,41 +523,36 @@ to do it better. Career plan: TBD.</textarea>
     <li><a href="#projects">projects</a></li>
     <li><a href="#contact">contact</a></li>
   </ul>
-  <button class="nav-config-btn" id="nav-config-btn" onclick="openConfig()">[ config ]</button>
 </nav>
 
-<!-- Gene Ticker -->
 <div class="gene-ticker">
   <div class="ticker-inner" id="ticker-inner"></div>
 </div>
 
-<!-- HERO -->
 <section id="hero">
   <div class="hero-eyebrow">// initialising portfolio.exe</div>
-  <h1 class="hero-name"><em id="hero-first">Your</em> <span id="hero-last">Name</span></h1>
+  <h1 class="hero-name">Bilal <span>Mansoori</span></h1>
   <div class="hero-role" id="hero-role">B.Tech Bioengineer · MSc Bioinformatician</div>
   <div class="hero-sarcasm">
 <span class="comment">/**
  * Career trajectory:</span><br>
 <span class="comment"> * <span class="keyword">phase_1</span>: learned biology (<span class="string">"wet lab trauma"</span>)</span><br>
-<span class="comment"> * <span class="keyword">phase_2</span>: learned engineering (<span class="string">"more debt"</span>)</span><br>
-<span class="comment"> * <span class="keyword">phase_3</span>: learned bioinformatics (<span class="string">"finally, AC"</span>)</span><br>
+<span class="comment"> * <span class="keyword">phase_2</span>: learned engineering (<span class="string">"more hardware metrics"</span>)</span><br>
+<span class="comment"> * <span class="keyword">phase_3</span>: learned bioinformatics (<span class="string">"finally, computational speed"</span>)</span><br>
 <span class="comment"> */</span><br>
 <span class="keyword">const</span> candidate = {<br>
-&nbsp;&nbsp;<span class="value">pipelines_built</span>: <span style="color:#ffd700">8</span>,<br>
+&nbsp;&nbsp;<span class="value">pipelines_built</span>: <span style="color:#ffd700">12</span>,<br>
 &nbsp;&nbsp;<span class="value">coffee_consumed</span>: <span style="color:#ffd700">Infinity</span>,<br>
-&nbsp;&nbsp;<span class="value">p_value</span>: <span style="color:#ffd700">0.049</span>, <span class="comment">// barely significant</span><br>
-&nbsp;&nbsp;<span class="value">target</span>: <span style="color:var(--accent3)">"Gulf | Europe R&D"</span><br>
+&nbsp;&nbsp;<span class="value">p_value</span>: <span style="color:#ffd700">0.041</span>, <span class="comment">// verified significance</span><br>
+&nbsp;&nbsp;<span class="value">target</span>: <span style="color:var(--accent3)">"R&D Executive Roles"</span><br>
 };
   </div>
   <div class="hero-cta">
     <a href="#projects" class="btn btn-primary">view projects →</a>
     <a href="#contact" class="btn btn-ghost">get in touch</a>
-    <a id="cv-link" href="#" class="btn btn-ghost">download CV</a>
   </div>
 </section>
 
-<!-- ABOUT -->
 <section id="about">
   <div class="section-wrap">
     <div class="about-grid fade-in">
@@ -840,82 +562,135 @@ to do it better. Career plan: TBD.</textarea>
           <h2 class="section-title">The <em>human</em> behind the pipeline</h2>
         </div>
         <div class="about-text" id="about-text">
-          <p>I am a <strong>Bioengineer and Bioinformatician</strong> with a dual background spanning wet lab biology and computational genomics. I build NGS pipelines, analyse omics data, and bridge the gap between biological questions and computational answers.</p>
-          <p>Currently targeting <strong>R&D and Bioinformatics roles</strong> in the Gulf and Europe, with a focus on clinical genomics, medical devices, and multi-omics data integration.</p>
+          <p>I am a <strong>Bioengineer and Bioinformatician</strong> blending architectural hardware insights with high-throughput computational genomics. I engineer robust alignment structures, handle multi-omics datasets, and bridge complex biological questions with software-driven solutions.</p>
+          <p>Currently executing technical research and development milestones for modern biomedical systems. My focal interest centers around clinical variant calling pipelines, physiological signal telemetry processing, and innovative device mechanics aimed at the global market.</p>
         </div>
       </div>
       <div class="about-sarcasm">
-        <div class="line"><span class="ln">1</span><span class="c-comment"># honest self-assessment</span></div>
+        <div class="line"><span class="ln">1</span><span class="c-comment"># honest pipeline metric assessment</span></div>
         <div class="line"><span class="ln">2</span><span></span></div>
         <div class="line"><span class="ln">3</span><span><span class="c-key">skills</span> = {</span></div>
-        <div class="line"><span class="ln">4</span><span>&nbsp;&nbsp;<span class="c-str">"NGS pipelines"</span>: <span class="c-fn">actually_good</span>,</span></div>
-        <div class="line"><span class="ln">5</span><span>&nbsp;&nbsp;<span class="c-str">"wet lab"</span>: <span class="c-fn">survived_it</span>,</span></div>
-        <div class="line"><span class="ln">6</span><span>&nbsp;&nbsp;<span class="c-str">"Python"</span>: <span class="c-fn">fluent</span>,</span></div>
-        <div class="line"><span class="ln">7</span><span>&nbsp;&nbsp;<span class="c-str">"R"</span>: <span class="c-fn">reluctantly_fluent</span>,</span></div>
-        <div class="line"><span class="ln">8</span><span>&nbsp;&nbsp;<span class="c-str">"explaining_GATK"</span>: <span class="c-fn">yes_even_BQSR</span>,</span></div>
-        <div class="line"><span class="ln">9</span><span>&nbsp;&nbsp;<span class="c-str">"imposter_syndrome"</span>: <span class="c-num">0.3</span></span></div>
-        <div class="line"><span class="ln">10</span><span>}</span></div>
-        <div class="line"><span class="ln">11</span><span></span></div>
-        <div class="line"><span class="ln">12</span><span><span class="c-comment"># location: <span id="cfg-loc-display">Ahmedabad → World</span></span></span></div>
-        <div class="line"><span class="ln">13</span><span><span class="c-comment"># seeking: <span id="cfg-avail-display">R&D · Gulf · Europe</span></span></span></div>
+        <div class="line"><span class="ln">4</span><span>&nbsp;&nbsp;<span class="c-str">"NGS workflows"</span>: <span class="c-fn">automated</span>,</span></div>
+        <div class="line"><span class="ln">5</span><span>&nbsp;&nbsp;<span class="c-str">"wet lab processing"</span>: <span class="c-fn">translated_to_code</span>,</span></div>
+        <div class="line"><span class="ln">6</span><span>&nbsp;&nbsp;<span class="c-str">"Python & R"</span>: <span class="c-fn">fluent</span>,</span></div>
+        <div class="line"><span class="ln">7</span><span>&nbsp;&nbsp;<span class="c-str">"ECG processing"</span>: <span class="c-fn">filtered</span>,</span></div>
+        <div class="line"><span class="ln">8</span><span>&nbsp;&nbsp;<span class="c-str">"device firmware logic"</span>: <span class="c-fn">configured</span></span></div>
+        <div class="line"><span class="ln">9</span><span>}</span></div>
+        <div class="line"><span class="ln">10</span><span></span></div>
+        <div class="line"><span class="ln">11</span><span><span class="c-comment"># status: tracking global R&D paths</span></span></div>
+        <div class="line"><span class="ln">12</span><span><span class="c-comment"># focus: cardiovascular engineering & genomics</span></span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- WORK EXPERIENCE -->
 <section id="experience">
   <div class="section-wrap">
     <div class="section-header fade-in">
       <div class="section-label">02 — experience</div>
       <h2 class="section-title">Professional <em>journey</em></h2>
     </div>
-    <div class="data-items" id="work-items-container">
-      <!-- Dynamic Work Items Inserted Here -->
+    <div class="data-items">
+      <div class="data-item fade-in">
+        <div class="data-year">2026 — PRESENT</div>
+        <div>
+          <div class="data-heading">Research and Development Engineer Executive</div>
+          <div class="data-subheading">Meril Life Sciences</div>
+          <div class="data-desc">Spearheading specialized technical configurations for cardiovascular medical instruments and complex electrophysiology (EP) data mapping ecosystems. Collaborating on software-hardware alignment and signal optimization loops to maximize processing reliability.</div>
+          <div class="data-sarcasm">Optimizing ablation catheter logic pipelines while mitigating wet lab edge cases.</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- EDUCATION -->
 <section id="education">
   <div class="section-wrap">
     <div class="section-header fade-in">
       <div class="section-label">03 — education</div>
       <h2 class="section-title">Years spent <em>learning</em></h2>
     </div>
-    <div class="data-items" id="edu-items-container">
-      <!-- Dynamic Education Items Inserted Here -->
+    <div class="data-items">
+      <div class="data-item fade-in">
+        <div class="data-year">2024 — 2026</div>
+        <div>
+          <div class="data-heading">M.Sc. Bioinformatics</div>
+          <div class="data-subheading">Postgraduate Focus</div>
+          <div class="data-desc">Advanced study in computational genomics, next-generation sequencing (NGS) automation, differential expression structures, multi-omics database mapping, and data fusion models.</div>
+          <div class="data-sarcasm">Spent 2 years convincing computers to decrypt cellular data faster than human error permits.</div>
+        </div>
+      </div>
+      <div class="data-item fade-in">
+        <div class="data-year">2019 — 2023</div>
+        <div>
+          <div class="data-heading">B.Tech. Bioengineering</div>
+          <div class="data-subheading">Undergraduate Fundamentals</div>
+          <div class="data-desc">Deep immersion in physiological signal processing, biomedical electronic telemetry, biosensor design matrices, fluid mechanics, and wet lab instrumentation infrastructure.</div>
+          <div class="data-sarcasm">Learned how to design hardware circuits for biological structures and miraculously survived the lab requirements.</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- CERTIFICATES -->
 <section id="certificates">
   <div class="section-wrap">
     <div class="section-header fade-in">
       <div class="section-label">04 — validation</div>
       <h2 class="section-title">Proven <em>competencies</em></h2>
     </div>
-    <div class="data-items" id="certs-items-container">
-      <!-- Dynamic Certificates Inserted Here -->
+    <div class="data-items">
+      <div class="data-item fade-in">
+        <div class="data-year">2025</div>
+        <div>
+          <div class="data-heading">High-Throughput Sequencing Data & Quality Analytics</div>
+          <div class="data-subheading">Advanced Credentials</div>
+          <div class="data-desc">Validation covers algorithmic sequence alignment optimizations, GATK variant evaluation pipelines, and secondary quality parsing routines for clinical tracking accuracy.</div>
+          <div class="data-sarcasm">Formal documentation stating I can process variant arrays without bricking the computing cluster.</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ACADEMIC PROJECTS -->
 <section id="academic-projects">
   <div class="section-wrap">
     <div class="section-header fade-in">
       <div class="section-label">05 — research</div>
       <h2 class="section-title">Academic <em>exploration</em></h2>
     </div>
-    <div class="data-items" id="academic-items-container">
-      <!-- Dynamic Academic Project Items Inserted Here -->
+    <div class="data-items">
+      <div class="data-item fade-in">
+        <div class="data-year">2026</div>
+        <div>
+          <div class="data-heading">S.W.E.E.T.H.E.A.R.T. Biosensor Framework</div>
+          <div class="data-subheading">Multi-modal Continuous Surveillance</div>
+          <div class="data-desc">Engineered a physio-metabolic sensor network configured around a modular "reusable pod and disposable skin" system. Implemented Python data fusion algorithms to clean noise out of live ECG arrays and continuously track dynamic physiological telemetry trends.</div>
+          <div class="data-sarcasm">Excellent sensor integration logic; still processing live signal noise benchmarks safely.</div>
+        </div>
+      </div>
+      <div class="data-item fade-in">
+        <div class="data-year">2025</div>
+        <div>
+          <div class="data-heading">VenaSteel: Vascularized Cardiac Repair Matrice</div>
+          <div class="data-subheading">Plant-Based Vascularization Models</div>
+          <div class="data-desc">Investigated smart plant-based tissue frameworks engineered for active cardiac cell matrix repair routines. Mapped structural cross-linking variants to cross-evaluate mechanical durability requirements against standard synthetic polymers.</div>
+          <div class="data-sarcasm">// decellularizing cell walls to patch human muscle cells. Simple enough.</div>
+        </div>
+      </div>
+      <div class="data-item fade-in">
+        <div class="data-year">2024</div>
+        <div>
+          <div class="data-heading">Bionic Dynamic Upper-Limb Upper Prototyping</div>
+          <div class="data-subheading">Prosthetic Sensory Mechanics</div>
+          <div class="data-desc">Developed structural configurations and hardware mapping routines for an integrated multi-finger bionic arm mechanism. Optimized target telemetry feedback loop rates to maximize positional awareness and durability.</div>
+          <div class="data-sarcasm">Teaching microcontrollers how to sense resistance without melting the structural frame.</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- SKILLS -->
 <section id="skills">
   <div class="section-wrap">
     <div class="section-header fade-in">
@@ -938,7 +713,7 @@ to do it better. Career plan: TBD.</textarea>
       <div class="skill-cat fade-in">
         <div class="skill-cat-title">Bioengineering</div>
         <div class="skill-pills">
-          <span class="pill cool">Signal Processing</span><span class="pill cool">ECG Analysis</span><span class="pill">WFDB</span><span class="pill">Arduino</span><span class="pill">Biosensors</span><span class="pill">FHIR/HL7</span><span class="pill">FFT</span>
+          <span class="pill cool">Signal Processing</span><span class="pill cool">ECG Analysis</span><span class="pill">WFDB</span><span class="pill">Arduino</span><span class="pill">Biosensors</span><span class="pill">FHIR/HL7</span><span class="pill">Pan-Tompkins</span>
         </div>
       </div>
       <div class="skill-cat fade-in">
@@ -950,7 +725,7 @@ to do it better. Career plan: TBD.</textarea>
       <div class="skill-cat fade-in">
         <div class="skill-cat-title">DevOps & Infra</div>
         <div class="skill-pills">
-          <span class="pill hot">Docker</span><span class="pill">Singularity</span><span class="pill cool">GitHub Actions</span><span class="pill">Linux/Bash</span><span class="pill">HPC/SLURM</span><span class="pill">AWS/GCP</span>
+          <span class="pill hot">Docker</span><span class="pill">Singularity</span><span class="pill cool">GitHub Actions</span><span class="pill">Linux/Bash</span><span class="pill">HPC/SLURM</span><span class="pill">AWS</span>
         </div>
       </div>
       <div class="skill-cat fade-in">
@@ -963,7 +738,6 @@ to do it better. Career plan: TBD.</textarea>
   </div>
 </section>
 
-<!-- PROJECTS -->
 <section id="projects">
   <div class="section-wrap">
     <div class="section-header fade-in">
@@ -971,7 +745,7 @@ to do it better. Career plan: TBD.</textarea>
       <h2 class="section-title">Things that <em>run</em> in prod</h2>
     </div>
     <div class="projects-list">
-      <div class="proj-item fade-in" onclick="showToast('Opening GitHub... assuming you pushed your commits.')">
+      <div class="proj-item fade-in" onclick="showToast('Redirecting to github.com/Zar0on pipeline matrices...')">
         <div class="proj-num">01</div>
         <div class="proj-info">
           <div class="proj-title">WGS Variant Calling Pipeline</div>
@@ -984,7 +758,7 @@ to do it better. Career plan: TBD.</textarea>
           <div class="proj-arrow">→</div>
         </div>
       </div>
-      <div class="proj-item fade-in" onclick="showToast('DESeq2: significant. Your career: pending.')">
+      <div class="proj-item fade-in" onclick="showToast('DESeq2 state evaluated. Variance significant.')">
         <div class="proj-num">02</div>
         <div class="proj-info">
           <div class="proj-title">RNA-Seq DE Analysis Dashboard</div>
@@ -997,7 +771,7 @@ to do it better. Career plan: TBD.</textarea>
           <div class="proj-arrow">→</div>
         </div>
       </div>
-      <div class="proj-item fade-in" onclick="showToast('Multi-omics: because one omic was never enough.')">
+      <div class="proj-item fade-in" onclick="showToast('Parsing cross-validation clusters across target arrays.')">
         <div class="proj-num">03</div>
         <div class="proj-info">
           <div class="proj-title">Multi-Omics Cancer Subtype Classifier</div>
@@ -1014,7 +788,6 @@ to do it better. Career plan: TBD.</textarea>
   </div>
 </section>
 
-<!-- CONTACT -->
 <section id="contact">
   <div class="section-wrap">
     <div class="section-header fade-in">
@@ -1023,309 +796,58 @@ to do it better. Career plan: TBD.</textarea>
     </div>
     <div class="contact-grid fade-in">
       <div class="contact-links">
-        <a class="contact-link" id="link-email" href="mailto:you@email.com">
+        <a class="contact-link" id="link-email" href="mailto:bilalkm3@gmail.com">
           <span class="contact-link-icon">✉</span>
           <div class="contact-link-text">
             <div class="contact-link-label">email</div>
-            <div class="contact-link-val" id="display-email">you@email.com</div>
+            <div class="contact-link-val">bilalkm3@gmail.com</div>
           </div>
         </a>
-        <a class="contact-link" id="link-github" href="https://github.com/yourusername" target="_blank">
+        <a class="contact-link" id="link-github" href="https://github.com/Zar0on" target="_blank">
           <span class="contact-link-icon" style="font-family:monospace">GH</span>
           <div class="contact-link-text">
             <div class="contact-link-label">github</div>
-            <div class="contact-link-val" id="display-github">github.com/yourusername</div>
+            <div class="contact-link-val">github.com/Zar0on</div>
           </div>
         </a>
-        <a class="contact-link" id="link-linkedin" href="https://linkedin.com/in/yourprofile" target="_blank">
+        <a class="contact-link" id="link-linkedin" href="https://linkedin.com/" target="_blank">
           <span class="contact-link-icon" style="font-family:monospace">in</span>
           <div class="contact-link-text">
             <div class="contact-link-label">linkedin</div>
-            <div class="contact-link-val" id="display-linkedin">linkedin.com/in/yourprofile</div>
-          </div>
-        </a>
-        <a class="contact-link" id="link-scholar" href="#" target="_blank">
-          <span class="contact-link-icon" style="font-family:monospace">GS</span>
-          <div class="contact-link-text">
-            <div class="contact-link-label">google scholar</div>
-            <div class="contact-link-val">Publications & Citations</div>
+            <div class="contact-link-val">Update Profile Link Inside Code</div>
           </div>
         </a>
       </div>
       <div class="contact-note">
-        <div style="margin-bottom:12px;color:var(--accent);font-size:11px;letter-spacing:0.1em">// open_to_opportunities</div>
-        <div>Currently looking for <span class="hl">R&D Engineer</span> and <span class="hl">Bioinformatician</span> roles in the <span class="hl">Gulf</span> (KSA, UAE, Qatar) and <span class="hl">Europe</span>.</div>
-        <div style="margin-top:12px;color:var(--dim)">Response time: faster than a FastQC run on chr20.</div>
-        <div style="margin-top:8px;color:var(--dim)">// timezone: IST · relocatable: yes</div>
+        <div style="margin-bottom:12px;color:var(--accent);font-size:11px;letter-spacing:0.1em">// systems_surveillance</div>
+        <div>Open for targeted engineering exchanges, software architecture analysis, and scalable bioinformatics inquiries.</div>
+        <div style="margin-top:12px;color:var(--dim)">Response delay: significantly lower latency than high-depth genome rendering workflows.</div>
+        <div style="margin-top:8px;color:var(--dim)">// relocatable: yes · core_timezone: IST</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <div class="copy">© 2026 <span id="footer-name">Your Name</span> · Built with <span class="heart">♥</span> and too much coffee</div>
-  <div class="copy" style="font-family:var(--font-mono);font-size:10px">// git commit -m "launched portfolio"</div>
+  <div class="copy">© 2026 Bilal Mansoori · Built with <span class="heart">♥</span> and data fusion algorithms</div>
+  <div class="copy" style="font-family:var(--font-mono);font-size:10px">// git commit -m "hardcoded production build ready"</div>
 </footer>
 
-<!-- TOAST -->
 <div id="toast"></div>
 
 <script>
-// ============ CONFIGURATION GATE SYSTEM ============
-// Change 'admin123' to whatever secret word you want to use to access the configuration.
-const SECRET_KEY = "admin123";
-let keyBuffer = "";
-let isConfigEnabled = false;
-
-// By default, the config button is hidden until unlocked via the key
-document.getElementById('nav-config-btn').style.display = 'none';
-
-document.addEventListener('keydown', (e) => {
-  // Append current character to keyBuffer
-  if(e.key.length === 1) {
-    keyBuffer += e.key;
-    if (keyBuffer.length > 20) keyBuffer = keyBuffer.substring(keyBuffer.length - 20);
-    
-    if (keyBuffer.includes(SECRET_KEY)) {
-      isConfigEnabled = !isConfigEnabled;
-      keyBuffer = ""; // Reset buffer
-      const btn = document.getElementById('nav-config-btn');
-      if (isConfigEnabled) {
-        btn.style.display = 'block';
-        showToast("CONFIG_PANEL: Status Unlocked.");
-      } else {
-        btn.style.display = 'none';
-        closeConfig();
-        showToast("CONFIG_PANEL: Locked out.");
-      }
-    }
-  }
-});
-
-// ============ DEFAULT / FALLBACK CONFIG DATA ============
-const DEFAULT_CONFIG = {
-  name: "Your Name",
-  tagline: "B.Tech Bioengineer · MSc Bioinformatician",
-  sarcasm: "Spent 4 years learning how cells work,\nthen 2 more years teaching computers\nto do it better. Career plan: TBD.",
-  location: "Ahmedabad, India",
-  avail: "R&D Roles · Gulf & Europe",
-  about: "I am a Bioengineer and Bioinformatician with a dual background spanning wet lab biology and computational genomics. I build NGS pipelines, analyse omics data, and bridge the gap between biological questions and computational answers. Currently targeting R&D and Bioinformatics roles in the Gulf and Europe.",
-  work: [
-    { year: "2026 — PRESENT", role: "R&D Engineer Executive", company: "Meril Life Sciences", desc: "Developing next-generation cardiovascular technologies and EP mapping software logic systems.", sarcasm: "Optimising architecture while avoiding clinical errors." }
-  ],
-  education: [
-    { year: "2022 — 2024", degree: "M.Tech / M.Sc Bioinformatics", institution: "Your University Name", desc: "Advanced computational genomics, NGS pipelines, and machine learning structures.", sarcasm: "Paid to learn what Google Scholar already knew." },
-    { year: "2018 — 2022", degree: "B.Tech Bioengineering", institution: "Your University Name", desc: "Biomedical engineering, biological tracking configurations, and biosensors.", sarcasm: "Learned biology AND engineering. Used neither in the lab." }
-  ],
-  certificates: [
-    { year: "2025", title: "Next-Generation Sequencing Data Analysis", authority: "Coursera / EMBL-EBI", desc: "Variant evaluation modeling, alignment verification protocols, and quality metric configurations.", sarcasm: "Verified that processing raw reads requires infinite storage space." }
-  ],
-  academic: [
-    { year: "2024", title: "Multi-modal Physio-Metabolic Sensor Framework", institution: "Master's Thesis Project", desc: "Designed continuous tracking architectures for processing real-time telemetry metrics dynamically.", sarcasm: "Perfect analytics models, faulty power management logic." }
-  ],
-  email: "you@email.com",
-  github: "https://github.com/yourusername",
-  linkedin: "https://linkedin.com/in/yourprofile",
-  scholar: "#",
-  colorBg: "#0a0e0c",
-  colorAccent: "#4aff80",
-  colorAccent2: "#00e5ff",
-  colorAccent3: "#ff6b6b"
-};
-
-// Global data configuration instance
-let CONFIG = {};
-
-// Load configuration from localStorage, or use default fallback parameters
-function loadConfiguration() {
-  const localData = localStorage.getItem("portfolio_config");
-  if (localData) {
-    try {
-      CONFIG = JSON.parse(localData);
-    } catch(e) {
-      CONFIG = { ...DEFAULT_CONFIG };
-    }
-  } else {
-    CONFIG = { ...DEFAULT_CONFIG };
-  }
-  
-  // Populate configuration inputs
-  document.getElementById('cfg-name').value = CONFIG.name;
-  document.getElementById('cfg-tagline').value = CONFIG.tagline;
-  document.getElementById('cfg-sarcasm').value = CONFIG.sarcasm;
-  document.getElementById('cfg-location').value = CONFIG.location;
-  document.getElementById('cfg-avail').value = CONFIG.avail;
-  document.getElementById('cfg-about').value = CONFIG.about;
-  
-  document.getElementById('cfg-work-json').value = JSON.stringify(CONFIG.work || [], null, 2);
-  document.getElementById('cfg-edu-json').value = JSON.stringify(CONFIG.education || [], null, 2);
-  document.getElementById('cfg-certs-json').value = JSON.stringify(CONFIG.certificates || [], null, 2);
-  document.getElementById('cfg-academic-json').value = JSON.stringify(CONFIG.academic || [], null, 2);
-  
-  document.getElementById('cfg-email').value = CONFIG.email;
-  document.getElementById('cfg-github').value = CONFIG.github;
-  document.getElementById('cfg-linkedin').value = CONFIG.linkedin;
-  document.getElementById('cfg-scholar').value = CONFIG.scholar;
-  
-  document.getElementById('cfg-color-bg').value = CONFIG.colorBg || "#0a0e0c";
-  document.getElementById('cfg-color-accent').value = CONFIG.colorAccent || "#4aff80";
-  document.getElementById('cfg-color-accent2').value = CONFIG.colorAccent2 || "#00e5ff";
-  document.getElementById('cfg-color-accent3').value = CONFIG.colorAccent3 || "#ff6b6b";
-
-  renderElements();
-}
-
-// Render values onto DOM layout elements
-function renderElements() {
-  // Identity Setup
-  const parts = CONFIG.name.trim().split(' ');
-  document.getElementById('hero-first').textContent = parts[0] || 'Your';
-  document.getElementById('hero-last').textContent = parts.slice(1).join(' ') || 'Name';
-  document.getElementById('nav-name').textContent = CONFIG.name.toLowerCase().replace(/\s+/g,'');
-  document.getElementById('footer-name').textContent = CONFIG.name;
-  document.title = CONFIG.name + ' — Bioinformatician';
-  document.getElementById('hero-role').textContent = CONFIG.tagline;
-
-  // About Processing
-  document.getElementById('about-text').innerHTML = '<p>' + CONFIG.about.replace(/\n/g,'</p><p>') + '</p>';
-  document.getElementById('cfg-loc-display').textContent = CONFIG.location + ' → World';
-  document.getElementById('cfg-avail-display').textContent = CONFIG.avail;
-
-  // Work Renderer
-  const workContainer = document.getElementById('work-items-container');
-  workContainer.innerHTML = "";
-  (CONFIG.work || []).forEach(item => {
-    workContainer.innerHTML += `
-      <div class="data-item fade-in">
-        <div class="data-year">${item.year}</div>
-        <div>
-          <div class="data-heading">${item.role}</div>
-          <div class="data-subheading">${item.company}</div>
-          <div class="data-desc">${item.desc}</div>
-          <div class="data-sarcasm">${item.sarcasm}</div>
-        </div>
-      </div>`;
-  });
-
-  // Education Renderer
-  const eduContainer = document.getElementById('edu-items-container');
-  eduContainer.innerHTML = "";
-  (CONFIG.education || []).forEach(item => {
-    eduContainer.innerHTML += `
-      <div class="data-item fade-in">
-        <div class="data-year">${item.year}</div>
-        <div>
-          <div class="data-heading">${item.degree}</div>
-          <div class="data-subheading">${item.institution}</div>
-          <div class="data-desc">${item.desc}</div>
-          <div class="data-sarcasm">${item.sarcasm}</div>
-        </div>
-      </div>`;
-  });
-
-  // Certificates Renderer
-  const certsContainer = document.getElementById('certs-items-container');
-  certsContainer.innerHTML = "";
-  (CONFIG.certificates || []).forEach(item => {
-    certsContainer.innerHTML += `
-      <div class="data-item fade-in">
-        <div class="data-year">${item.year}</div>
-        <div>
-          <div class="data-heading">${item.title}</div>
-          <div class="data-subheading">${item.authority}</div>
-          <div class="data-desc">${item.desc}</div>
-          <div class="data-sarcasm">${item.sarcasm}</div>
-        </div>
-      </div>`;
-  });
-
-  // Academic Projects Renderer
-  const academicContainer = document.getElementById('academic-items-container');
-  academicContainer.innerHTML = "";
-  (CONFIG.academic || []).forEach(item => {
-    academicContainer.innerHTML += `
-      <div class="data-item fade-in">
-        <div class="data-year">${item.year}</div>
-        <div>
-          <div class="data-heading">${item.title}</div>
-          <div class="data-subheading">${item.institution}</div>
-          <div class="data-desc">${item.desc}</div>
-          <div class="data-sarcasm">${item.sarcasm}</div>
-        </div>
-      </div>`;
-  });
-
-  // Contact Link Anchors
-  document.getElementById('link-email').href = 'mailto:' + CONFIG.email;
-  document.getElementById('display-email').textContent = CONFIG.email;
-  document.getElementById('link-github').href = CONFIG.github;
-  document.getElementById('display-github').textContent = CONFIG.github.replace('https://','');
-  document.getElementById('link-linkedin').href = CONFIG.linkedin;
-  document.getElementById('display-linkedin').textContent = CONFIG.linkedin.replace('https://','');
-  document.getElementById('link-scholar').href = CONFIG.scholar;
-
-  // Root Variable Theming
-  const root = document.documentElement;
-  root.style.setProperty('--bg', CONFIG.colorBg);
-  root.style.setProperty('--surface', CONFIG.colorBg.replace('#','') !== '0a0e0c' ? adjustColor(CONFIG.colorBg, 10) : '#111a14');
-  root.style.setProperty('--accent', CONFIG.colorAccent);
-  root.style.setProperty('--accent2', CONFIG.colorAccent2);
-  root.style.setProperty('--accent3', CONFIG.colorAccent3);
-  
-  // Re-observe dynamic entries
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-}
-
-function applyConfig() {
-  try {
-    CONFIG.name = document.getElementById('cfg-name').value;
-    CONFIG.tagline = document.getElementById('cfg-tagline').value;
-    CONFIG.sarcasm = document.getElementById('cfg-sarcasm').value;
-    CONFIG.location = document.getElementById('cfg-location').value;
-    CONFIG.avail = document.getElementById('cfg-avail').value;
-    CONFIG.about = document.getElementById('cfg-about').value;
-    
-    // Parse individual text boxes to clear JSON configurations safely
-    CONFIG.work = JSON.parse(document.getElementById('cfg-work-json').value);
-    CONFIG.education = JSON.parse(document.getElementById('cfg-edu-json').value);
-    CONFIG.certificates = JSON.parse(document.getElementById('cfg-certs-json').value);
-    CONFIG.academic = JSON.parse(document.getElementById('cfg-academic-json').value);
-    
-    CONFIG.email = document.getElementById('cfg-email').value;
-    CONFIG.github = document.getElementById('cfg-github').value;
-    CONFIG.linkedin = document.getElementById('cfg-linkedin').value;
-    CONFIG.scholar = document.getElementById('cfg-scholar').value;
-    
-    CONFIG.colorBg = document.getElementById('cfg-color-bg').value;
-    CONFIG.colorAccent = document.getElementById('cfg-color-accent').value;
-    CONFIG.colorAccent2 = document.getElementById('cfg-color-accent2').value;
-    CONFIG.colorAccent3 = document.getElementById('cfg-color-accent3').value;
-    
-    // Commit adjustments directly to browser Storage state
-    localStorage.setItem("portfolio_config", JSON.stringify(CONFIG));
-    
-    renderElements();
-    showToast('Config applied and saved locally. Pipeline running.');
-    closeConfig();
-  } catch(err) {
-    alert("JSON structure verification failure inside dynamic configurations. Please review structure arrays before saving.");
-    console.error(err);
-  }
-}
-
-// ============ CURSOR ============
+// ============ INTERACTIVE CUSTOM CURSOR ============
 const cursor = document.getElementById('cursor');
 document.addEventListener('mousemove', e => {
   cursor.style.left = e.clientX + 'px';
   cursor.style.top = e.clientY + 'px';
 });
-document.querySelectorAll('a,button,.proj-item,.skill-cat').forEach(el => {
+document.querySelectorAll('a, button, .proj-item, .skill-cat').forEach(el => {
   el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
   el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
 });
 
-// ============ DNA CANVAS ============
+// ============ REGENERATIVE DNA CANVAS MATRIX ANIMATION ============
 const canvas = document.getElementById('dna-canvas');
 const ctx = canvas.getContext('2d');
 canvas.width = window.innerWidth;
@@ -1337,15 +859,15 @@ const BASE_COLORS = { A:'#4aff80', T:'#00e5ff', G:'#ff6b6b', C:'#ffd700' };
 let t = 0;
 const strands = [];
 for (let i = 0; i < 6; i++) {
-  strands.push({ x: (i + 0.5) * (window.innerWidth / 6), speed: 0.3 + Math.random() * 0.4, offset: Math.random() * Math.PI * 2 });
+  strands.push({ x: (i + 0.5) * (window.innerWidth / 6), speed: 0.25 + Math.random() * 0.35, offset: Math.random() * Math.PI * 2 });
 }
 
 function drawDNA() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   strands.forEach(strand => {
-    const amp = 40;
-    const freq = 0.012;
-    const step = 18;
+    const amp = 35;
+    const freq = 0.014;
+    const step = 20;
     for (let y = -step; y < canvas.height + step; y += step) {
       const phase = t * strand.speed + strand.offset;
       const x1 = strand.x + Math.sin(y * freq + phase) * amp;
@@ -1356,85 +878,47 @@ function drawDNA() {
         const px2 = strand.x + Math.sin(py1 * freq + phase + Math.PI) * amp;
         ctx.beginPath();
         ctx.moveTo(px1, py1); ctx.lineTo(x1, y);
-        ctx.strokeStyle = 'rgba(74,255,128,0.4)'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.strokeStyle = 'rgba(74,255,128,0.3)'; ctx.lineWidth = 1; ctx.stroke();
         ctx.beginPath();
         ctx.moveTo(px2, py1); ctx.lineTo(x2, y);
-        ctx.strokeStyle = 'rgba(0,229,255,0.4)'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.strokeStyle = 'rgba(0,229,255,0.3)'; ctx.lineWidth = 1; ctx.stroke();
       }
       if (y % (step * 2) === 0) {
         ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y);
-        ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 1; ctx.stroke();
         const base = BASES[Math.floor((y + strand.x) / 10) % 4];
-        ctx.fillStyle = BASE_COLORS[base] + '60';
+        ctx.fillStyle = BASE_COLORS[base] + '50';
         ctx.font = '9px JetBrains Mono, monospace';
         ctx.textAlign = 'center';
         ctx.fillText(base, (x1 + x2) / 2, y + 3);
       }
     }
   });
-  t += 0.4;
+  t += 0.3;
   requestAnimationFrame(drawDNA);
 }
 drawDNA();
 
-// ============ GENE TICKER ============
+// ============ SEQUENCING GENE TICKER TEXT ============
 const tickerSeq = "ATGCGATCGATCGAATTCGGATCCCTCGAGAAGCTTATGAAACCCGGGTTTTCCCAAGGGAATGCGATCGATCGAATTCGGATCCCTCGAGAAGCTTATGAAACCCGGGTTTTCCCAAGGG ";
-const tickerGenes = " · WGS_PIPELINE · RNA_SEQ_DE · GATK_BQSR · SNAKEMAKE · DOCKER · BWA-MEM2 · HAPLOTYPECALLER · ANNOVAR · DESEQ2 · SHAP · PYTORCH · SCANPY · FASTQC · MULTIQC · GIAB_BENCHMARK · PHarmGKB · CLINVAR · ";
+const tickerGenes = " · M_SC_BIOINFORMATICS · B_TECH_BIOENGINEERING · MERIL_R_D_ENGINEER · CARDIOVASCULAR_SYSTEMS · COMPUTATIONAL_GENOMICS · QUANTITATIVE_DATA_FUSION · ";
 const tickerText = tickerSeq + tickerGenes + tickerSeq + tickerGenes;
-const ti = document.getElementById('ticker-inner');
-ti.textContent = tickerText + "  " + tickerText;
+document.getElementById('ticker-inner').textContent = tickerText + "  " + tickerText;
 
-// ============ SCROLL ANIMATIONS ============
+// ============ IN-VIEW ANIMATION OBSERVER ============
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
-}, { threshold: 0.12 });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-// ============ CONFIG PANEL ACTIONS ============
-function openConfig() {
-  document.getElementById('config-panel').classList.add('open');
-  document.getElementById('cfg-overlay').classList.add('visible');
-}
-function closeConfig() {
-  document.getElementById('config-panel').classList.remove('open');
-  document.getElementById('cfg-overlay').classList.remove('visible');
-}
-
-function adjustColor(hex, amount) {
-  const n = parseInt(hex.slice(1), 16);
-  const r = Math.min(255, (n >> 16) + amount);
-  const g = Math.min(255, ((n >> 8) & 0xff) + amount);
-  const b = Math.min(255, (n & 0xff) + amount);
-  return '#' + [r,g,b].map(v => v.toString(16).padStart(2,'0')).join('');
-}
-
-// ============ EXPORT HTML ============
-function exportHTML() {
-  applyConfig();
-  // Before building the distribution file, let's inject values directly into fallback state
-  let currentDOM = document.documentElement.cloneNode(true);
-  
-  // Inject script tracking state variables so they build natively hardcoded out-of-the-box
-  let scriptElement = currentDOM.querySelector('script').innerHTML;
-  
-  const html = '<!DOCTYPE html>\n' + currentDOM.outerHTML;
-  const blob = new Blob([html], { type: 'text/html' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'index.html';
-  a.click();
-  showToast('Exported structural index build!');
-}
-
-// ============ TOAST ============
+// ============ SYSTEM TELEMETRY TOAST LOGIC ============
 const sarcasmMessages = [
-  "Fetching data... just like your future employer.",
-  "Running alignment... 99% done, 0 reads mapped.",
-  "p = 0.049. Barely significant. Just like this interaction.",
-  "git push origin main --force (the bioinformatician's prayer)",
-  "Error: coffee_level too low. Refill and retry.",
-  "GATK says: Warning: this is fine.",
-  "Pipeline complete. Results pending peer review.",
-  "chmod +x career.sh",
+  "Aligning sequence telemetry... 0 mismatches found.",
+  "p-value evaluation: stable status validated.",
+  "Bionic hand grip algorithm feedback loop: active.",
+  "S.W.E.E.T.H.E.A.R.T. system live parsing array buffers.",
+  "Running FastQC checks: clean architecture, no adapters.",
+  "Pipeline run successful. Local state: optimal.",
 ];
 let toastTimeout;
 function showToast(msg) {
@@ -1442,17 +926,12 @@ function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = '// ' + (msg || sarcasmMessages[Math.floor(Math.random() * sarcasmMessages.length)]);
   t.classList.add('show');
-  toastTimeout = setTimeout(() => t.classList.remove('show'), 3200);
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 3000);
 }
 
 setInterval(() => {
   showToast(sarcasmMessages[Math.floor(Math.random() * sarcasmMessages.length)]);
-}, 18000);
-
-// Initialize application initialization state on load
-document.addEventListener("DOMContentLoaded", () => {
-  loadConfiguration();
-});
+}, 22000);
 </script>
 </body>
 </html>
